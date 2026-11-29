@@ -16,8 +16,6 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   globalIgnores(['node_modules/**', 'dist/**']),
-
-  // General project rules.
   {
     rules: {
       '@next/next/no-html-link-for-pages': 'off',
@@ -40,8 +38,6 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-
-  // App code may use the AI public API, but not its internal modules.
   {
     files: ['src/app/**/*.{ts,tsx}'],
     rules: {
@@ -59,8 +55,6 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-
-  // All other code must stay outside the AI infrastructure boundary.
   {
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/app/**/*', 'src/infrastructure/ai/**/*'],
@@ -79,8 +73,6 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-
-  // Test-specific exceptions.
   {
     files: ['tests/**/*.ts', '**/*.mock.ts', 'e2e/**/*.ts'],
     rules: {

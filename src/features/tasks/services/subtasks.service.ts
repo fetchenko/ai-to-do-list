@@ -1,5 +1,4 @@
 import { generateKeyBetween } from 'fractional-indexing';
-import z from 'zod';
 
 import { API_ROUTES } from '@/app/config/api-routes';
 import { mapTaskInsertToDb } from '@/features/tasks/mappers/map-task-to-db';
@@ -35,14 +34,13 @@ export async function* streamSubtasks(
     const body = await response.json().catch(() => null);
     const error = parseApiError(body?.error, response.status);
 
-    throw new ClientError(error.code, error.message, error.details);
+    throw new ClientError(error.code, error.message);
   }
 
   if (!response.body) {
     throw new ClientError(
       ErrorCode.AI_EMPTY_RESPONSE,
-      'AI response is empty',
-      'Response body is missing'
+      'The generated subtasks could not be received. Please try again.'
     );
   }
 
@@ -60,7 +58,7 @@ export async function generateSubtasks(
     const body = await res.json().catch(() => null);
     const error = parseApiError(body?.error, res.status);
 
-    throw new ClientError(error.code, error.message, error.details);
+    throw new ClientError(error.code, error.message);
   }
 
   const { data } = await res.json();
@@ -69,16 +67,14 @@ export async function generateSubtasks(
   if (!success) {
     throw new ClientError(
       ErrorCode.AI_INVALID_RESPONSE_FORMAT,
-      'Invalid AI response format',
-      'Invalid AI response format'
+      "We couldn't process the generated subtasks. Please try again."
     );
   }
 
   if (!parsed.subtasks?.length) {
     throw new ClientError(
       ErrorCode.AI_EMPTY_RESPONSE,
-      'AI response is empty',
-      'No meaningful subtasks could be generated.'
+      'No subtasks were generated. Try rewording the task.'
     );
   }
 
@@ -101,8 +97,7 @@ export async function saveSubtasks(
     if (!result.success) {
       throw new ClientError(
         ErrorCode.INVALID_REQUEST,
-        'Invalid request',
-        z.treeifyError(result.error)
+        'Unable to save the generated subtasks. Please try again.'
       );
     }
 

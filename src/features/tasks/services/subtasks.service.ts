@@ -40,7 +40,7 @@ export async function* streamSubtasks(
   if (!response.body) {
     throw new ClientError(
       ErrorCode.AI_EMPTY_RESPONSE,
-      'The generated subtasks could not be received. Please try again.'
+      'We couldn't receive the generated subtasks.'
     );
   }
 
@@ -67,14 +67,14 @@ export async function generateSubtasks(
   if (!success) {
     throw new ClientError(
       ErrorCode.AI_INVALID_RESPONSE_FORMAT,
-      "We couldn't process the generated subtasks. Please try again."
+      "We couldn't read the generated subtasks."
     );
   }
 
   if (!parsed.subtasks?.length) {
     throw new ClientError(
       ErrorCode.AI_EMPTY_RESPONSE,
-      'No subtasks were generated. Try rewording the task.'
+      'No subtasks were found for this task. Try making the task description more specific.'
     );
   }
 
@@ -97,7 +97,7 @@ export async function saveSubtasks(
     if (!result.success) {
       throw new ClientError(
         ErrorCode.INVALID_REQUEST,
-        'Unable to save the generated subtasks. Please try again.'
+        'Some generated subtasks contain invalid information and couldn't be saved.'
       );
     }
 

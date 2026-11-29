@@ -2,11 +2,14 @@ import { collect } from '@tests/utils/collect';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
-import { AiEmptyResponseError } from '@/shared/errors/ai-app-error';
-import { AppError } from '@/shared/errors/app-error';
+import { ClientError } from '@/shared/errors/client-error';
+import { ErrorCode } from '@/shared/errors/code';
 
 describe('streamSubtasks', () => {
-  beforeEach(() => vi.restoreAllMocks());
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
 
   it('streams subtasks from the API without exposing done metadata', async () => {
     const fetchMock = vi.fn().mockResolvedValue(
@@ -22,7 +25,7 @@ describe('streamSubtasks', () => {
           JSON.stringify({
             type: 'done',
           }),
-        ].join('\n'),
+        ].join('\\n'),
         { headers: { 'Content-Type': 'application/x-ndjson' } }
       )
     );
@@ -43,11 +46,12 @@ describe('streamSubtasks', () => {
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: undefined,
       }
     );
   });
 
-  it('throws the API error returned by the stream endpoint', async () => {
+  it('converts an API error to a ClientError without exposing details', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue(
@@ -66,19 +70,21 @@ describe('streamSubtasks', () => {
     );
 
     await expect(collect(streamSubtasks('task-1'))).rejects.toEqual(
-      new AppError('AI_UNAVAILABLE', 503, 'AI unavailable', {
-        provider: 'deepseek',
-      })
+      new ClientError('AI_UNAVAILABLE', 'AI unavailable')
     );
   });
 
-  it('throws AiEmptyResponseError when the response body is missing', async () => {
+  it('returns a user-friendly error when the response body is missing', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue(new Response(null, { status: 200 }))
     );
+
     await expect(collect(streamSubtasks('task-1'))).rejects.toEqual(
-      new AiEmptyResponseError('Response body is missing')
+      new ClientError(
+        ErrorCode.AI_EMPTY_RESPONSE,
+        "We couldn't receive the generated subtasks."
+      )
     );
   });
 });

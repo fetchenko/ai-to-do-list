@@ -1,5 +1,6 @@
 import { generateKeyBetween } from 'fractional-indexing';
 
+import { runClientSupabaseQuery } from '@/client/errors/from-supabase-error';
 import { mapDbTask } from '@/features/tasks/mappers/map-db-task';
 import { mapTaskInsertToDb } from '@/features/tasks/mappers/map-task-to-db';
 import { getLastPosition } from '@/features/tasks/repository/tasks.repository';
@@ -8,20 +9,15 @@ import { createClient } from '@/infrastructure/supabase/client';
 
 export async function addTask(newTask: TaskInsert): Promise<Task> {
   const supabase = createClient();
-
   const lastPosition = await getLastPosition(newTask.parentTaskId);
-
   const newPosition = generateKeyBetween(lastPosition ?? null, null);
 
-  const { data, error } = await supabase
-    .from('tasks')
-    .insert(mapTaskInsertToDb({ ...newTask, position: newPosition }))
-    .select()
-    .single();
-
-  if (error) {
-    throw error;
-  }
+  const data = await runClientSupabaseQuery(
+    supabase.from('tasks')
+      .insert(mapTaskInsertToDb({ ...newTask, position: newPosition }))
+      .select()
+      .single()
+  );
 
   return mapDbTask(data);
 }

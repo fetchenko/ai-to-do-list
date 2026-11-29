@@ -1,3 +1,4 @@
+import { isAuthError } from '@supabase/supabase-js';
 import { z } from 'zod';
 
 const databaseErrorSchema = z
@@ -19,20 +20,24 @@ const databaseErrorSchema = z
 
 const authErrorSchema = z
   .looseObject({
-    __isAuthError: z.literal(true),
     name: z.string(),
     message: z.string(),
     code: z.string().optional(),
     status: z.number().optional(),
   })
-  .transform(({ code, message, ...metadata }) => ({
-    code: code ?? null,
-    message,
-    metadata: {
-      type: 'auth' as const,
-      ...metadata,
-    },
-  }));
+  .transform(({ code, message, ...metadata }) => {
+    // The marker is used by Supabase's type guard, not part of our app metadata.
+    delete metadata.__isAuthError;
+
+    return {
+      code: code ?? null,
+      message,
+      metadata: {
+        type: 'auth' as const,
+        ...metadata,
+      },
+    };
+  });
 
 export type ParsedSupabaseError =
   | z.output<typeof databaseErrorSchema>
@@ -54,11 +59,11 @@ export function parseSupabaseError(
     return databaseResult.data;
   }
 
-  const authResult = authErrorSchema.safeParse(error);
-
-  if (authResult.success) {
-    return authResult.data;
+  if (!isAuthError(error)) {
+    return null;
   }
 
-  return null;
+  const authResult = authErrorSchema.safeParse(error);
+
+  return authResult.success ? authResult.data : null;
 }

@@ -11,7 +11,7 @@ describe('streamSubtasks', () => {
     vi.unstubAllGlobals();
   });
 
-  it('streams subtasks from the API without exposing done metadata', async () => {
+  it('yields stream events, including the completion event', async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(
         [
@@ -51,7 +51,7 @@ describe('streamSubtasks', () => {
     );
   });
 
-  it('converts an API error to a ClientError without exposing details', async () => {
+  it('throws a ClientError when the API responds with an error', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue(
@@ -74,7 +74,7 @@ describe('streamSubtasks', () => {
     );
   });
 
-  it('returns a user-friendly error when the response body is missing', async () => {
+  it('throws a user-friendly ClientError when the response body is missing', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue(new Response(null, { status: 200 }))

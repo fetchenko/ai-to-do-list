@@ -1,4 +1,5 @@
 import { AppError } from '@/shared/errors/app-error';
+import { ClientError } from '@/shared/errors/client-error';
 import { ErrorCode } from '@/shared/errors/code';
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -35,8 +36,8 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 export function getFriendlyErrorMessage(error: unknown): string {
-  if (error instanceof AppError) {
-    return ERROR_MESSAGES[error.code] ?? ERROR_MESSAGES[ErrorCode.UNKNOWN];
+  if (error instanceof AppError || error instanceof ClientError) {
+    return ERROR_MESSAGES[error.code ?? ErrorCode.UNKNOWN] ?? ERROR_MESSAGES[ErrorCode.UNKNOWN];
   }
   if (error instanceof TypeError) {
     return ERROR_MESSAGES[ErrorCode.NETWORK_ERROR];

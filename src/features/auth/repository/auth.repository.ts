@@ -5,10 +5,10 @@ import {
   SignupInput,
   UpdatePasswordInput,
 } from '@/features/auth/schema/auth';
-import { createClient } from '@/infrastructure/supabase/client';
+import { createBrowserClient } from '@/infrastructure/supabase';
 
 export async function signInWithPassword({ email, password }: LoginInput) {
-  const supabase = createClient();
+  const supabase = createBrowserClient();
 
   const { data, error } = await supabase.auth.signInWithPassword({
     email,

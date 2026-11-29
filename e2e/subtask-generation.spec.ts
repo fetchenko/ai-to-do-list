@@ -55,7 +55,7 @@ test.describe('AI subtask generation', () => {
       .toBe(2);
   });
 
-  test('shows the real rate-limit message when generation is rejected, and saves nothing', async ({
+  test('shows the API error message when generation is rejected, and saves nothing', async ({
     page,
     tasksPage,
     taskFactory,
@@ -81,7 +81,7 @@ test.describe('AI subtask generation', () => {
     await tasksPage.generateSubtasks(taskId);
 
     await expect(card.getByRole('alert')).toContainText(
-      'Lots of generations happening right now — try again in a moment.'
+      'Rate limited'
     );
 
     await expect(tasksPage.draftRows()).toHaveCount(0);

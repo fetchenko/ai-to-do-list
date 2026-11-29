@@ -9,7 +9,8 @@ import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 import type { SubtaskStreamEvent } from '@/features/tasks/types/subtask-stream-event.types';
 import type { AiGeneratedTask } from '@/features/tasks/types/tasks.types';
 import { AiUnavailableError } from '@/shared/errors/ai-app-error';
-import { ValidationRequestError } from '@/shared/errors/app-error';
+import { ClientError } from '@/shared/errors/client-error';
+import { ErrorCode } from '@/shared/errors/code';
 
 vi.mock('@/features/tasks/services/subtasks.service', () => ({
   streamSubtasks: vi.fn(),
@@ -292,7 +293,10 @@ describe('useSubtaskDrafts', () => {
 
       await waitFor(() => {
         expect(result.current.error).toEqual(
-          new ValidationRequestError('Missing task id')
+          new ClientError(
+            ErrorCode.INVALID_REQUEST,
+            'Select a task before generating subtasks.'
+          )
         );
       });
 

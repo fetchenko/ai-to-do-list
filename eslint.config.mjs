@@ -25,7 +25,7 @@ const eslintConfig = defineConfig([
         {
           patterns: [
             {
-              group: ['./*', '../*'],
+              group: ['./**', '../**'],
               message:
                 'Relative imports are not allowed. Please use absolute paths or aliases instead.',
             },

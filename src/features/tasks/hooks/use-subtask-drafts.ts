@@ -22,8 +22,7 @@ export function useSubtaskDrafts(
       if (!taskId) {
         throw new ClientError(
           ErrorCode.INVALID_REQUEST,
-          'Invalid request',
-          'Missing task id'
+          'Unable to generate subtasks. Please refresh and try again.'
         );
       }
 

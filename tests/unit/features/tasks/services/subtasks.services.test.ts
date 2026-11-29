@@ -25,7 +25,7 @@ describe('streamSubtasks', () => {
           JSON.stringify({
             type: 'done',
           }),
-        ].join('\\n'),
+        ].join('\n'),
         { headers: { 'Content-Type': 'application/x-ndjson' } }
       )
     );

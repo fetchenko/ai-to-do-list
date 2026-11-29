@@ -43,9 +43,9 @@ const eslintConfig = defineConfig([
         {
           patterns: [
             {
-              group: ['@/infrastructure/ai', '@/infrastructure/ai/**'],
+              group: ['@/infrastructure/ai/**'],
               message:
-                'Only src/app may import from the AI infrastructure module.',
+                'Import AI infrastructure through its public API: '@/infrastructure/ai'. Internal modules must not be imported directly.',
             },
           ],
         },

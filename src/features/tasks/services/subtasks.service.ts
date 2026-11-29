@@ -16,7 +16,6 @@ import {
   parseSupabaseError,
   toClientError,
 } from '@/infrastructure/supabase';
-import { AiEmptyResponseError, AiInvalidResponseFormat } from '@/shared/errors/ai-app-error';
 import { ClientError } from '@/shared/errors/client-error';
 import { ErrorCode } from '@/shared/errors/code';
 import { parseApiError } from '@/shared/errors/utils/parse-api-error';
@@ -34,11 +33,17 @@ export async function* streamSubtasks(
 
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    throw parseApiError(body?.error, response.status);
+    const error = parseApiError(body?.error, response.status);
+
+    throw new ClientError(error.code, error.message, error.details);
   }
 
   if (!response.body) {
-    throw new AiEmptyResponseError('Response body is missing');
+    throw new ClientError(
+      ErrorCode.AI_EMPTY_RESPONSE,
+      'AI response is empty',
+      'Response body is missing'
+    );
   }
 
   yield* readJsonStream<SubtaskStreamEvent>(response.body);
@@ -53,16 +58,26 @@ export async function generateSubtasks(
 
   if (!res.ok) {
     const body = await res.json().catch(() => null);
+    const error = parseApiError(body?.error, res.status);
 
-    throw parseApiError(body?.error, res.status);
+    throw new ClientError(error.code, error.message, error.details);
   }
 
   const { data } = await res.json();
   const { data: parsed, success } = subtasksResponseSchema.safeParse(data);
 
-  if (!success) throw new AiInvalidResponseFormat('Invalid AI response format');
+  if (!success) {
+    throw new ClientError(
+      ErrorCode.AI_INVALID_RESPONSE_FORMAT,
+      'Invalid AI response format',
+      'Invalid AI response format'
+    );
+  }
+
   if (!parsed.subtasks?.length) {
-    throw new AiEmptyResponseError(
+    throw new ClientError(
+      ErrorCode.AI_EMPTY_RESPONSE,
+      'AI response is empty',
       'No meaningful subtasks could be generated.'
     );
   }
@@ -105,7 +120,11 @@ export async function saveSubtasks(
       throw toClientError(parsedError);
     }
 
-    throw error;
+    throw new ClientError(
+      ErrorCode.UNKNOWN,
+      'Something went wrong.',
+      error
+    );
   }
 
   return data;

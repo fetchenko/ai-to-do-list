@@ -11,7 +11,7 @@ import {
   AiGeneratedTask,
   TaskInsert,
 } from '@/features/tasks/types/tasks.types';
-import { createClient } from '@/infrastructure/supabase/client';
+import { createBrowserClient } from '@/infrastructure/supabase';
 import {
   AiEmptyResponseError,
   AiInvalidResponseFormat,
@@ -75,7 +75,7 @@ export async function saveSubtasks(
   parentTaskId: string,
   subtasks: TaskInsert[]
 ) {
-  const supabase = createClient();
+  const supabase = createBrowserClient();
   const lastPosition = await getLastPosition(parentTaskId);
   let prev = lastPosition ?? null;
 

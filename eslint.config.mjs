@@ -2,10 +2,22 @@ import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
+const relativeImports = {
+  group: ['./**', '../**'],
+  message: 'Use absolute imports instead of relative imports.',
+};
+
+const aiInternalImports = {
+  group: ['@/infrastructure/ai/**'],
+  message: "Import AI infrastructure through '@/infrastructure/ai' only.",
+};
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   globalIgnores(['node_modules/**', 'dist/**']),
+
+  // General project rules.
   {
     rules: {
       '@next/next/no-html-link-for-pages': 'off',
@@ -23,17 +35,13 @@ const eslintConfig = defineConfig([
       'no-restricted-imports': [
         'error',
         {
-          patterns: [
-            {
-              group: ['./**', '../**'],
-              message:
-                'Relative imports are not allowed. Please use absolute paths or aliases instead.',
-            },
-          ],
+          patterns: [relativeImports],
         },
       ],
     },
   },
+
+  // App code may use the AI public API, but not its internal modules.
   {
     files: ['src/app/**/*.{ts,tsx}'],
     rules: {
@@ -43,21 +51,16 @@ const eslintConfig = defineConfig([
           paths: [
             {
               name: '@/infrastructure/ai/index',
-              message:
-                "Import the AI infrastructure public API from '@/infrastructure/ai' without the /index suffix.",
+              message: "Import '@/infrastructure/ai' without the /index suffix.",
             },
           ],
-          patterns: [
-            {
-              group: ['@/infrastructure/ai/**'],
-              message:
-                "Only the AI infrastructure public API '@/infrastructure/ai' may be imported from src/app.",
-            },
-          ],
+          patterns: [relativeImports, aiInternalImports],
         },
       ],
     },
   },
+
+  // All other code must stay outside the AI infrastructure boundary.
   {
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/app/**/*', 'src/infrastructure/ai/**/*'],
@@ -68,21 +71,16 @@ const eslintConfig = defineConfig([
           paths: [
             {
               name: '@/infrastructure/ai',
-              message:
-                "Only src/app may import the AI infrastructure public API.",
+              message: 'Only src/app may import the AI infrastructure public API.',
             },
           ],
-          patterns: [
-            {
-              group: ['@/infrastructure/ai/**'],
-              message:
-                "AI infrastructure is private. Only src/app may use its public API '@/infrastructure/ai'.",
-            },
-          ],
+          patterns: [relativeImports, aiInternalImports],
         },
       ],
     },
   },
+
+  // Test-specific exceptions.
   {
     files: ['tests/**/*.ts', '**/*.mock.ts', 'e2e/**/*.ts'],
     rules: {

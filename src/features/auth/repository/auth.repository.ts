@@ -1,3 +1,4 @@
+import { runClientSupabaseQuery } from '@/client/errors/from-supabase-error';
 import { DEFAULT_REDIRECTS, ROUTES } from '@/app/config/routes.config';
 import {
   LoginInput,
@@ -7,73 +8,43 @@ import {
 } from '@/features/auth/schema/auth';
 import { createClient } from '@/infrastructure/supabase/client';
 
-export async function signInWithPassword({ email, password }: LoginInput) {
-  const supabase = createClient();
-
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  });
-
-  if (error) {
+async function runAuthRequest<T>(request: () => Promise<{ data: T; error: unknown }>): Promise<T> {
+  try {
+    return await runClientSupabaseQuery(request());
+  } catch (error) {
     throw error;
   }
+}
 
-  return data;
+export async function signInWithPassword({ email, password }: LoginInput) {
+  const supabase = createClient();
+  return runAuthRequest(() => supabase.auth.signInWithPassword({ email, password }));
 }
 
 export async function resetPasswordForEmail({ email }: ResetPasswordInput) {
   const supabase = createClient();
-
-  const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+  return runAuthRequest(() => supabase.auth.resetPasswordForEmail(email, {
     redirectTo: `${window.location.origin}${ROUTES.authUpdatePassword}`,
-  });
-
-  if (error) {
-    throw error;
-  }
-
-  return data;
+  }));
 }
 
 export async function signUp({ email, password }: SignupInput) {
   const supabase = createClient();
-
-  const { error, data } = await supabase.auth.signUp({
+  return runAuthRequest(() => supabase.auth.signUp({
     email,
     password,
     options: {
       emailRedirectTo: `${window.location.origin}${DEFAULT_REDIRECTS.authenticated}`,
     },
-  });
-
-  if (error) {
-    throw error;
-  }
-
-  return data;
+  }));
 }
 
 export async function updatePassword({ password }: UpdatePasswordInput) {
   const supabase = createClient();
-
-  const { error, data } = await supabase.auth.updateUser({ password });
-
-  if (error) {
-    throw error;
-  }
-
-  return data;
+  return runAuthRequest(() => supabase.auth.updateUser({ password }));
 }
 
 export async function logout() {
   const supabase = createClient();
-
-  const { error } = await supabase.auth.signOut({
-    scope: 'local',
-  });
-
-  if (error) {
-    throw error;
-  }
+  await runAuthRequest(() => supabase.auth.signOut({ scope: 'local' }));
 }

@@ -1,4 +1,5 @@
 import { AppError } from '@/shared/errors/app-error';
+import { ClientError } from '@/shared/errors/client-error';
 import { ErrorCode } from '@/shared/errors/code';
 
 const ERROR_MESSAGES: Record<string, string> = {

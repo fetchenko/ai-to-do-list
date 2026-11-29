@@ -35,17 +35,48 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/infrastructure/ai/**/*'],
+    files: ['src/app/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [
         'error',
         {
+          paths: [
+            {
+              name: '@/infrastructure/ai/index',
+              message:
+                "Import the AI infrastructure public API from '@/infrastructure/ai' without the /index suffix.",
+            },
+          ],
           patterns: [
             {
               group: ['@/infrastructure/ai/**'],
               message:
-                "Import AI infrastructure through its public API: '@/infrastructure/ai'. Internal modules must not be imported directly.",
+                "Only the AI infrastructure public API '@/infrastructure/ai' may be imported from src/app.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/app/**/*', 'src/infrastructure/ai/**/*'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@/infrastructure/ai',
+              message:
+                "Only src/app may import the AI infrastructure public API.",
+            },
+          ],
+          patterns: [
+            {
+              group: ['@/infrastructure/ai/**'],
+              message:
+                "AI infrastructure is private. Only src/app may use its public API '@/infrastructure/ai'.",
             },
           ],
         },

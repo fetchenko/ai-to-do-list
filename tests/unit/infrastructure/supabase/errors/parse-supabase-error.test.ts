@@ -59,7 +59,6 @@ describe('parseSupabaseError', () => {
       message: 'Authentication request failed',
       metadata: {
         type: 'auth',
-        __isAuthError: true,
         name: 'AuthUnknownError',
       },
     });

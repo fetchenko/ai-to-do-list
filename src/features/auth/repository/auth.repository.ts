@@ -1,4 +1,4 @@
-import { runClientSupabaseQuery } from '@/client/errors/from-supabase-error';
+import { runClientSupabaseQuery, toClientSupabaseError } from '@/client/errors/from-supabase-error';
 import { DEFAULT_REDIRECTS, ROUTES } from '@/app/config/routes.config';
 import {
   LoginInput,
@@ -48,7 +48,6 @@ export async function logout() {
   const supabase = createClient();
   const { error } = await supabase.auth.signOut({ scope: 'local' });
   if (error) {
-    const { toClientSupabaseError } = await import('@/client/errors/from-supabase-error');
     throw toClientSupabaseError(error);
   }
 }

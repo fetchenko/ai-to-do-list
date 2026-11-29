@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   eq: vi.fn(),
 }));
 
-vi.mock('@/infrastructure/supabase/admin', () => ({
+vi.mock('@/infrastructure/supabase', () => ({
   supabaseAdmin: {
     from: mocks.from,
   },

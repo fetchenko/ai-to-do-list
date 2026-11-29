@@ -3,12 +3,13 @@ import { useCallback, useEffect, useRef } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
+import { ClientError } from '@/client/errors/client-error';
+import { parseApiEventError } from '@/client/errors/parse-api-event-error';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 import { AiGeneratedTask } from '@/features/tasks/types/tasks.types';
-import { ValidationRequestError } from '@/shared/errors/app-error';
+import { ErrorCode } from '@/shared/errors/code';
 import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
 import { isAbortError } from '@/shared/errors/utils/is-abort-error';
-import { parseApiEventError } from '@/shared/errors/utils/parse-api-event-error';
 
 export function useSubtaskDrafts(
   taskId: string,
@@ -19,7 +20,7 @@ export function useSubtaskDrafts(
   const { error, isPending, mutate, reset } = useMutation({
     mutationFn: async (signal: AbortSignal) => {
       if (!taskId) {
-        throw new ValidationRequestError('Missing task id');
+        throw new ClientError(ErrorCode.INVALID_REQUEST, 'Missing task id.');
       }
 
       for await (const chunk of streamSubtasks(taskId, signal)) {
@@ -38,9 +39,7 @@ export function useSubtaskDrafts(
     retry: false,
     onError: (error: Error) => {
       if (isAbortError(error)) return;
-
-      const message = getFriendlyErrorMessage(error);
-      toast.info(message);
+      toast.info(error instanceof ClientError ? error.message : getFriendlyErrorMessage(error));
     },
   });
 
@@ -57,7 +56,6 @@ export function useSubtaskDrafts(
   const generate = useCallback(() => {
     cancel();
     reset();
-
     const controller = new AbortController();
     abortControllerRef.current = controller;
     mutate(controller.signal);
@@ -65,7 +63,6 @@ export function useSubtaskDrafts(
 
   const retry = useCallback(() => {
     cancel();
-
     const controller = new AbortController();
     abortControllerRef.current = controller;
     mutate(controller.signal);
@@ -73,12 +70,5 @@ export function useSubtaskDrafts(
 
   useEffect(() => cancel, [cancel]);
 
-  return {
-    error,
-    isGenerating: isPending,
-    generate,
-    retry,
-    cancel,
-    discard,
-  };
+  return { error, isGenerating: isPending, generate, retry, cancel, discard };
 }

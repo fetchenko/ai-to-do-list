@@ -36,16 +36,16 @@ const eslintConfig = defineConfig([
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/infrastructure/ai/**/*'],
+    ignores: ['src/app/**/*'],
     rules: {
       'no-restricted-imports': [
-        'warn',
+        'error',
         {
           patterns: [
             {
               group: ['@/infrastructure/ai', '@/infrastructure/ai/**'],
               message:
-                'Avoid importing the AI infrastructure module outside src/infrastructure/ai. This dependency should be moved behind an appropriate abstraction.',
+                'Only src/app may import from the AI infrastructure module.',
             },
           ],
         },

@@ -4,7 +4,7 @@ import { type NextRequest } from 'next/server';
 import { type EmailOtpType } from '@supabase/supabase-js';
 
 import { ROUTES } from '@/app/config/routes.config';
-import { createClient } from '@/infrastructure/supabase/server';
+import { createServerClient } from '@/infrastructure/supabase';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
   const next = searchParams.get('next') ?? '/';
 
   if (token_hash && type) {
-    const supabase = await createClient();
+    const supabase = await createServerClient();
 
     const { error } = await supabase.auth.verifyOtp({
       type,

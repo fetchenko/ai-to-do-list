@@ -4,10 +4,10 @@ import { mapDbTask } from '@/features/tasks/mappers/map-db-task';
 import { mapTaskInsertToDb } from '@/features/tasks/mappers/map-task-to-db';
 import { getLastPosition } from '@/features/tasks/repository/tasks.repository';
 import { Task, TaskInsert } from '@/features/tasks/types/tasks.types';
-import { createClient } from '@/infrastructure/supabase/client';
+import { createBrowserClient } from '@/infrastructure/supabase';
 
 export async function addTask(newTask: TaskInsert): Promise<Task> {
-  const supabase = createClient();
+  const supabase = createBrowserClient();
 
   const lastPosition = await getLastPosition(newTask.parentTaskId);
 

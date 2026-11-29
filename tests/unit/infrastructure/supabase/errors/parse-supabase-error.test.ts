@@ -40,7 +40,6 @@ describe('parseSupabaseError', () => {
       message: 'Invalid login credentials',
       metadata: {
         type: 'auth',
-        __isAuthError: true,
         name: 'AuthApiError',
         status: 400,
         reason: 'credentials',

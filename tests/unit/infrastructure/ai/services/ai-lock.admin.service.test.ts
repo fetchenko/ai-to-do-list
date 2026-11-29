@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
 }));
 
-vi.mock('@/infrastructure/supabase/admin', () => ({
+vi.mock('@/infrastructure/supabase', () => ({
   supabaseAdmin: { rpc: mocks.rpc },
 }));
 

@@ -2,6 +2,16 @@ import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
+const relativeImports = {
+  group: ['./**', '../**'],
+  message: 'Use absolute imports instead of relative imports.',
+};
+
+const aiInternalImports = {
+  group: ['@/infrastructure/ai/**'],
+  message: "Import AI infrastructure through '@/infrastructure/ai' only.",
+};
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -23,31 +33,42 @@ const eslintConfig = defineConfig([
       'no-restricted-imports': [
         'error',
         {
-          patterns: [
+          patterns: [relativeImports],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/app/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
             {
-              group: ['./*', '../*'],
-              message:
-                'Relative imports are not allowed. Please use absolute paths or aliases instead.',
+              name: '@/infrastructure/ai/index',
+              message: "Import '@/infrastructure/ai' without the /index suffix.",
             },
           ],
+          patterns: [relativeImports, aiInternalImports],
         },
       ],
     },
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/infrastructure/ai/**/*'],
+    ignores: ['src/app/**/*', 'src/infrastructure/ai/**/*'],
     rules: {
       'no-restricted-imports': [
-        'warn',
+        'error',
         {
-          patterns: [
+          paths: [
             {
-              group: ['@/infrastructure/ai', '@/infrastructure/ai/**'],
-              message:
-                'Avoid importing the AI infrastructure module outside src/infrastructure/ai. This dependency should be moved behind an appropriate abstraction.',
+              name: '@/infrastructure/ai',
+              message: 'Only src/app may import the AI infrastructure public API.',
             },
           ],
+          patterns: [relativeImports, aiInternalImports],
         },
       ],
     },

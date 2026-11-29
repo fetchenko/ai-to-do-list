@@ -2,12 +2,14 @@ import { NextResponse } from 'next/server';
 
 import { getCurrentUser } from '@/features/auth/repository/auth.server.repository';
 import { getTaskForUser } from '@/features/tasks/repository/tasks.admin.repository';
-import { getAIProvider } from '@/infrastructure/ai/providers/ai-provider';
-import { RequestGenSubtasks } from '@/infrastructure/ai/schema/ai-request';
-import { checkAiQuotaLimit } from '@/infrastructure/ai/services/ai-quota-limit.admin.service';
-import { generateSubtasksForTask } from '@/infrastructure/ai/services/subtasks.service';
-import { parseAiParams } from '@/infrastructure/ai/utils/ai-params.utils';
-import { normalizeApiError } from '@/infrastructure/ai/utils/normalize-api-error';
+import {
+  checkAiQuotaLimit,
+  generateSubtasksForTask,
+  getAIProvider,
+  normalizeApiError,
+  parseAiParams,
+  type RequestGenSubtasks,
+} from '@/infrastructure/ai';
 import { getHttpStatusCode } from '@/shared/errors/utils/get-http-status-code';
 
 const AI_TIMEOUT_MS = 60_000;

@@ -46,5 +46,9 @@ export async function updatePassword({ password }: UpdatePasswordInput) {
 
 export async function logout() {
   const supabase = createClient();
-  await runAuthRequest(() => supabase.auth.signOut({ scope: 'local' }));
+  const { error } = await supabase.auth.signOut({ scope: 'local' });
+  if (error) {
+    const { toClientSupabaseError } = await import('@/client/errors/from-supabase-error');
+    throw toClientSupabaseError(error);
+  }
 }

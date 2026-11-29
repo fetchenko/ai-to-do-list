@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
   mapAiGenerationMetadataToUpdate: vi.fn(),
 }));
 
-vi.mock('@/infrastructure/supabase/admin', () => ({
+vi.mock('@/infrastructure/supabase', () => ({
   supabaseAdmin: { from: mocks.from },
 }));
 vi.mock('@/infrastructure/ai/utils/map-ai-generation-usage', () => ({

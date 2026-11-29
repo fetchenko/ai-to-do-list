@@ -6,8 +6,8 @@ import {
   taskKeyMap,
 } from '@/features/tasks/mappers/map-task-to-db';
 import { TaskUpdate } from '@/features/tasks/types/tasks.types';
-import { createClient } from '@/infrastructure/supabase/client';
-import { DbTaskRow } from '@/infrastructure/supabase/types/database-task.types';
+import { createBrowserClient } from '@/infrastructure/supabase';
+import type { DbTaskRow } from '@/infrastructure/supabase';
 
 // Derived from taskKeyMap (not hardcoded) so this can't silently drift out
 // of sync with what mapDbTask actually reads. Explicit over '*' so a future
@@ -34,7 +34,7 @@ export async function fetchTasks(supabase: SupabaseClient) {
 }
 
 export async function fetchTasksClient() {
-  const supabase = createClient();
+  const supabase = createBrowserClient();
 
   return fetchTasks(supabase);
 }

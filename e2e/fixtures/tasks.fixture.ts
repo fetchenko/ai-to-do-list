@@ -2,7 +2,7 @@ import { TasksPage } from '@e2e/pages/tasks.page';
 import { test as base } from '@playwright/test';
 import { randomUUID } from 'crypto';
 
-import { supabaseAdmin } from '@/infrastructure/supabase/admin';
+import { supabaseAdmin } from '@/infrastructure/supabase';
 
 export const UNDO_WINDOW_ASSERTION_TIMEOUT_MS = 12_000;
 

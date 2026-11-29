@@ -61,6 +61,17 @@ const eslintConfig = defineConfig([
     },
   },
   {
+    files: ['src/infrastructure/ai/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [relativeImports, supabaseInternalImports],
+        },
+      ],
+    },
+  },
+  {
     files: ['src/**/*.{ts,tsx}'],
     ignores: [
       'src/app/**/*',

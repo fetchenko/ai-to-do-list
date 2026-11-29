@@ -36,7 +36,7 @@ const eslintConfig = defineConfig([
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/app/**/*'],
+    ignores: ['src/infrastructure/ai/**/*'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -45,7 +45,7 @@ const eslintConfig = defineConfig([
             {
               group: ['@/infrastructure/ai/**'],
               message:
-                'Import AI infrastructure through its public API: '@/infrastructure/ai'. Internal modules must not be imported directly.',
+                "Import AI infrastructure through its public API: '@/infrastructure/ai'. Internal modules must not be imported directly.",
             },
           ],
         },

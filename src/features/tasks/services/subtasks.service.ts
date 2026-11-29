@@ -10,11 +10,8 @@ import {
   AiGeneratedTask,
   TaskInsert,
 } from '@/features/tasks/types/tasks.types';
-import {
-  createClient,
-  parseSupabaseError,
-  toClientError,
-} from '@/infrastructure/supabase';
+import { parseSupabaseError, toClientError } from '@/infrastructure/supabase';
+import { createClient } from '@/infrastructure/supabase/client';
 import { ClientError } from '@/shared/errors/client-error';
 import { ErrorCode } from '@/shared/errors/code';
 import { parseApiError } from '@/shared/errors/utils/parse-api-error';
@@ -40,7 +37,7 @@ export async function* streamSubtasks(
   if (!response.body) {
     throw new ClientError(
       ErrorCode.AI_EMPTY_RESPONSE,
-      'We couldn't receive the generated subtasks.'
+      "We couldn't receive the generated subtasks."
     );
   }
 
@@ -97,7 +94,7 @@ export async function saveSubtasks(
     if (!result.success) {
       throw new ClientError(
         ErrorCode.INVALID_REQUEST,
-        'Some generated subtasks contain invalid information and couldn't be saved.'
+        "Some generated subtasks contain invalid information and couldn't be saved."
       );
     }
 

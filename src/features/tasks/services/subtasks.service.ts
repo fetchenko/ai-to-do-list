@@ -1,6 +1,7 @@
 import { generateKeyBetween } from 'fractional-indexing';
 
 import { API_ROUTES } from '@/app/config/api-routes';
+import { toClientError } from '@/client/errors/to-client-error';
 import { mapTaskInsertToDb } from '@/features/tasks/mappers/map-task-to-db';
 import { getLastPosition } from '@/features/tasks/repository/tasks.repository';
 import { taskSchema } from '@/features/tasks/schema/tasks';
@@ -10,7 +11,7 @@ import {
   AiGeneratedTask,
   TaskInsert,
 } from '@/features/tasks/types/tasks.types';
-import { parseSupabaseError, toClientError } from '@/infrastructure/supabase';
+import { parseSupabaseError } from '@/infrastructure/supabase';
 import { createClient } from '@/infrastructure/supabase/client';
 import { ClientError } from '@/shared/errors/client-error';
 import { ErrorCode } from '@/shared/errors/code';

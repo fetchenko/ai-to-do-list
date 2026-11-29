@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { toClientError } from '@/infrastructure/supabase/errors/to-client-error';
-import { ErrorCode } from '@/shared/errors/code';
+import { toClientError } from '@/client/errors/to-client-error';
 import type { ParsedSupabaseError } from '@/infrastructure/supabase';
+import { ErrorCode } from '@/shared/errors/code';
 
 describe('toClientError', () => {
   it('preserves database error code, message, and metadata', () => {

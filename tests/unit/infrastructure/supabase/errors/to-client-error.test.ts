@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest';
+
+import { toClientError } from '@/infrastructure/supabase/errors/to-client-error';
+import type { ParsedSupabaseError } from '@/infrastructure/supabase';
+
+describe('toClientError', () => {
+  it('preserves database error code, message, and metadata', () => {
+    const parsedError: ParsedSupabaseError = {
+      code: '23505',
+      message: 'Duplicate key',
+      metadata: {
+        type: 'database',
+        name: 'PostgrestError',
+        details: 'Key (email) already exists',
+        hint: null,
+      },
+    };
+
+    const result = toClientError(parsedError);
+
+    expect(result.name).toBe('ClientError');
+    expect(result.code).toBe('23505');
+    expect(result.message).toBe('Duplicate key');
+    expect(result.metadata).toBe(parsedError.metadata);
+  });
+
+  it('preserves a null auth error code', () => {
+    const parsedError: ParsedSupabaseError = {
+      code: null,
+      message: 'Authentication request failed',
+      metadata: {
+        type: 'auth',
+        name: 'AuthUnknownError',
+      },
+    };
+
+    const result = toClientError(parsedError);
+
+    expect(result.code).toBeNull();
+    expect(result.message).toBe('Authentication request failed');
+    expect(result.metadata).toBe(parsedError.metadata);
+  });
+});

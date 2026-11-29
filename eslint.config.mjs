@@ -12,6 +12,11 @@ const aiInternalImports = {
   message: "Import AI infrastructure through '@/infrastructure/ai' only.",
 };
 
+const supabaseInternalImports = {
+  group: ['@/infrastructure/supabase/**'],
+  message: "Import Supabase through '@/infrastructure/supabase' only.",
+};
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -50,14 +55,18 @@ const eslintConfig = defineConfig([
               message: "Import '@/infrastructure/ai' without the /index suffix.",
             },
           ],
-          patterns: [relativeImports, aiInternalImports],
+          patterns: [relativeImports, aiInternalImports, supabaseInternalImports],
         },
       ],
     },
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/app/**/*', 'src/infrastructure/ai/**/*'],
+    ignores: [
+      'src/app/**/*',
+      'src/infrastructure/ai/**/*',
+      'src/infrastructure/supabase/**/*',
+    ],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -68,7 +77,7 @@ const eslintConfig = defineConfig([
               message: 'Only src/app may import the AI infrastructure public API.',
             },
           ],
-          patterns: [relativeImports, aiInternalImports],
+          patterns: [relativeImports, aiInternalImports, supabaseInternalImports],
         },
       ],
     },

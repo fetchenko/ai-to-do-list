@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { toClientError } from '@/infrastructure/supabase/errors/to-client-error';
+import { ErrorCode } from '@/shared/errors/code';
 import type { ParsedSupabaseError } from '@/infrastructure/supabase';
 
 describe('toClientError', () => {
@@ -22,6 +23,15 @@ describe('toClientError', () => {
     expect(result.code).toBe('23505');
     expect(result.message).toBe('Duplicate key');
     expect(result.metadata).toBe(parsedError.metadata);
+  });
+
+  it('returns an unknown client error when parsing fails', () => {
+    const result = toClientError(null);
+
+    expect(result.name).toBe('ClientError');
+    expect(result.code).toBe(ErrorCode.UNKNOWN);
+    expect(result.message).toBe('Something went wrong.');
+    expect(result.metadata).toBeUndefined();
   });
 
   it('preserves a null auth error code', () => {

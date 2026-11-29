@@ -114,17 +114,7 @@ export async function saveSubtasks(
 
   const { data, error } = await supabase.from('tasks').insert(rows);
   if (error) {
-    const parsedError = parseSupabaseError(error);
-
-    if (parsedError) {
-      throw toClientError(parsedError);
-    }
-
-    throw new ClientError(
-      ErrorCode.UNKNOWN,
-      'Something went wrong.',
-      error
-    );
+    throw toClientError(parseSupabaseError(error));
   }
 
   return data;

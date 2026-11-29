@@ -11,12 +11,14 @@ import {
   AiGeneratedTask,
   TaskInsert,
 } from '@/features/tasks/types/tasks.types';
-import { createClient } from '@/infrastructure/supabase/client';
 import {
-  AiEmptyResponseError,
-  AiInvalidResponseFormat,
-} from '@/shared/errors/ai-app-error';
-import { ValidationRequestError } from '@/shared/errors/app-error';
+  createClient,
+  parseSupabaseError,
+  toClientError,
+} from '@/infrastructure/supabase';
+import { AiEmptyResponseError, AiInvalidResponseFormat } from '@/shared/errors/ai-app-error';
+import { ClientError } from '@/shared/errors/client-error';
+import { ErrorCode } from '@/shared/errors/code';
 import { parseApiError } from '@/shared/errors/utils/parse-api-error';
 import { readJsonStream } from '@/shared/streams/read-json-stream';
 
@@ -82,7 +84,11 @@ export async function saveSubtasks(
   const rows = subtasks.map(({ id, ...subtask }) => {
     const result = taskSchema.safeParse(subtask);
     if (!result.success) {
-      throw new ValidationRequestError(z.treeifyError(result.error));
+      throw new ClientError(
+        ErrorCode.INVALID_REQUEST,
+        'Invalid request',
+        z.treeifyError(result.error)
+      );
     }
 
     const next = generateKeyBetween(prev, null);
@@ -92,6 +98,15 @@ export async function saveSubtasks(
   });
 
   const { data, error } = await supabase.from('tasks').insert(rows);
-  if (error) throw error;
+  if (error) {
+    const parsedError = parseSupabaseError(error);
+
+    if (parsedError) {
+      throw toClientError(parsedError);
+    }
+
+    throw error;
+  }
+
   return data;
 }

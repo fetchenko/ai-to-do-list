@@ -1,5 +1,5 @@
-import { supabaseAdmin } from '@/infrastructure/supabase/admin';
-import { AiRequestLimitError } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 export async function checkAiQuotaLimit(userId: string, quotaLimit: number) {
   const { count } = await supabaseAdmin
@@ -13,8 +13,7 @@ export async function checkAiQuotaLimit(userId: string, quotaLimit: number) {
     .eq('status', 'success');
 
   if ((count ?? 0) >= quotaLimit) {
-    throw new AiRequestLimitError(
-      `Reached maximum AI requests per user (${quotaLimit})`
+    throw new AppError(ErrorCode.AI_REQUEST_LIMIT, 'Reached limit of AI requests', `Reached maximum AI requests per user (${quotaLimit})`
     );
   }
 }

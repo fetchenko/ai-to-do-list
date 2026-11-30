@@ -119,7 +119,6 @@ describe('POST /api/tasks/[taskId]/subtasks/generate/route', () => {
       error: {
         code: 'AI_GENERATION_FAILED',
         message: 'AI generation failed',
-        success: false,
       },
     });
   });

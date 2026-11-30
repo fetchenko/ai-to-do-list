@@ -40,7 +40,7 @@ describe('ai-lock.admin.service', () => {
     mocks.rpc.mockResolvedValue({ data: null, error });
 
     await expect(tryAcquireLock('user-1')).rejects.toEqual(
-      new AppError(ErrorCode.AI_LOCK_REQUEST_FAILED, 'Failed to request lock status', error)
+      new AppError(ErrorCode.AI_LOCK_REQUEST_FAILED, 'Failed to check AI generation status. Please try again.')
     );
   });
 

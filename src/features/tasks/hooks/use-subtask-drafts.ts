@@ -21,7 +21,7 @@ export function useSubtaskDrafts(
     mutationFn: async (signal: AbortSignal) => {
       if (!taskId) {
         throw new ClientError(
-          ClientErrorCode.INVALID_REQUEST,
+          ClientErrorCode.INVALID_INPUT,
           'Select a task before generating subtasks.'
         );
       }

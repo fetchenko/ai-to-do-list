@@ -1,3 +1,17 @@
+import { acquireAiRequestLock } from '@/infrastructure/ai/generations/ai-generation-lock';
+import { AiGenerationLogResource as AiGenerationLog } from '@/infrastructure/ai/generations/ai-generation-log';
+import { StreamGeneration } from '@/infrastructure/ai/generations/stream-generation';
+import { taskDecomposerPrompt } from '@/infrastructure/ai/prompts/task-decomposer';
+import { taskDecomposerStreamPrompt } from '@/infrastructure/ai/prompts/task-decomposer-stream';
+import { AIProvider } from '@/infrastructure/ai/providers/ai-provider';
+import {
+  subtaskResponseSchema,
+  subtasksResponseSchema,
+} from '@/infrastructure/ai/schema/subtasks.schema';
+import { createAiGenerationLog } from '@/infrastructure/ai/services/ai-log.admin.service';
+import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
+import { normalizeApiError } from '@/infrastructure/ai/utils/normalize-api-error';
+import { DbTaskForSubtaskGeneration } from '@/infrastructure/supabase/types/database-task.types';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 

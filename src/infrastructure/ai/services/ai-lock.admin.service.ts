@@ -1,5 +1,5 @@
-import { supabaseAdmin } from '@/infrastructure/supabase/admin';
-import { AiLockRequestFailedError } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 export async function tryAcquireLock(userId: string) {
   const { data: lockAcquired, error } = await supabaseAdmin.rpc(
@@ -10,7 +10,7 @@ export async function tryAcquireLock(userId: string) {
   );
 
   if (error) {
-    throw new AiLockRequestFailedError(error);
+    throw new AppError(ErrorCode.AI_LOCK_REQUEST_FAILED, 'Failed to request lock status', error);
   }
 
   return lockAcquired;

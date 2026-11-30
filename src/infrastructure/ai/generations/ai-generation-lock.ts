@@ -1,8 +1,5 @@
-import {
-  releaseRequestLock,
-  tryAcquireLock,
-} from '@/infrastructure/ai/services/ai-lock.admin.service';
-import { AiLockActiveError } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 export type AiRequestLock = {
   release(): Promise<void>;
@@ -14,9 +11,7 @@ export async function acquireAiRequestLock(
   const acquired = await tryAcquireLock(userId);
 
   if (!acquired) {
-    throw new AiLockActiveError(
-      'Another AI generation is already running for this user'
-    );
+    throw new AppError(ErrorCode.AI_LOCK_ACTIVE, 'AI already running', 'Another AI generation is already running for this user');
   }
 
   let releasePromise: Promise<void> | undefined;

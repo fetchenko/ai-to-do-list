@@ -1,3 +1,8 @@
+import {
+  PendingToolCall,
+  ToolCallAccumulatorResult,
+  ToolCallDelta,
+} from '@/infrastructure/ai/tools/tool-call.types';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 

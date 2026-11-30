@@ -14,7 +14,6 @@ describe('normalizeApiEventError', () => {
         })
       )
     ).toEqual({
-      success: false,
       code: ErrorCode.AI_UNAVAILABLE,
       message: 'Provider unavailable',
       status: 503,
@@ -26,7 +25,6 @@ describe('normalizeApiEventError', () => {
     error.name = 'AbortError';
 
     expect(normalizeApiEventError(error)).toEqual({
-      success: false,
       code: ErrorCode.AI_GENERATION_TIMEOUT,
       message: 'AI request timed out',
       status: ErrorHttpStatus[ErrorCode.AI_GENERATION_TIMEOUT],
@@ -35,7 +33,6 @@ describe('normalizeApiEventError', () => {
 
   it('normalizes an unknown error as a generation failure', () => {
     expect(normalizeApiEventError(new Error('provider failed'))).toEqual({
-      success: false,
       code: ErrorCode.AI_GENERATION_FAILED,
       message: 'AI generation failed',
       status: ErrorHttpStatus[ErrorCode.AI_GENERATION_FAILED],
@@ -48,7 +45,6 @@ describe('normalizeApiEventError', () => {
         new AppError(ErrorCode.AI_REQUEST_LIMIT, 500, 'Too many requests')
       )
     ).toEqual({
-      success: false,
       code: ErrorCode.AI_REQUEST_LIMIT,
       message: 'Too many requests',
       status: ErrorHttpStatus[ErrorCode.AI_REQUEST_LIMIT],

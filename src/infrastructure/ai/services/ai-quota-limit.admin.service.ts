@@ -16,7 +16,7 @@ export async function checkAiQuotaLimit(userId: string, quotaLimit: number) {
   if ((count ?? 0) >= quotaLimit) {
     throw new AppError(
       ErrorCode.AI_REQUEST_LIMIT,
-      'AI request limit reached. Please try again later.'
+      'AI request limit reached.'
     );
   }
 }

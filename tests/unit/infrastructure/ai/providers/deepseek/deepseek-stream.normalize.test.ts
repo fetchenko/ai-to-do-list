@@ -1,3 +1,9 @@
+import { collect } from '@tests/utils/collect';
+import { createStream } from '@tests/utils/create-stream';
+import { describe, expect, it } from 'vitest';
+
+import { normalizeDeepSeekStream as normalizeDeepSeekStreamWithTool } from '@/infrastructure/ai/providers/deepseek/deepseek-stream.normalize';
+import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 

@@ -8,7 +8,6 @@ const DEFAULT_AI_ERROR_MESSAGE = 'AI generation failed';
 export function normalizeApiError(err: unknown): ApiError {
   if (isAbortError(err)) {
     return {
-      success: false,
       code: ErrorCode.AI_GENERATION_TIMEOUT,
       message: 'AI request timed out',
     };
@@ -16,14 +15,12 @@ export function normalizeApiError(err: unknown): ApiError {
 
   if (err instanceof AppError) {
     return {
-      success: false,
       code: err.code ?? ErrorCode.AI_GENERATION_FAILED,
       message: err.message ?? DEFAULT_AI_ERROR_MESSAGE,
     };
   }
 
   return {
-    success: false,
     code: ErrorCode.AI_GENERATION_FAILED,
     message: DEFAULT_AI_ERROR_MESSAGE,
   };

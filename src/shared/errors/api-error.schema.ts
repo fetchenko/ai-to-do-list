@@ -3,7 +3,6 @@ import { z } from 'zod';
 import { ErrorCode } from '@/server/errors/code';
 
 export const apiErrorSchema = z.object({
-  success: z.boolean().optional(),
   code: z.enum(ErrorCode),
   message: z.string(),
   details: z.unknown().optional(),

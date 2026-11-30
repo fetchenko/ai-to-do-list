@@ -1,3 +1,11 @@
+import { normalizeOllamaMetadata } from '@/infrastructure/ai/providers/ollama/ollama.normalize';
+import {
+  OllamaStreamChunk,
+  ollamaStreamChunkSchema,
+} from '@/infrastructure/ai/providers/ollama/ollama.schema';
+import { parseToolCall } from '@/infrastructure/ai/tools/parse-tool-call';
+import { AiTool } from '@/infrastructure/ai/tools/tool-call.types';
+import { AiStreamEvent } from '@/infrastructure/ai/types/ai-stream.types';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 import { readJsonStream } from '@/shared/streams/read-json-stream';

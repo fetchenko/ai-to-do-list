@@ -76,7 +76,7 @@ export class OllamaProvider implements AIProvider {
     }
 
     if (!response.body) {
-      throw new AppError(ErrorCode.AI_EMPTY_RESPONSE, 'AI returned no subtasks. Please try again.');
+      throw new AppError(ErrorCode.AI_EMPTY_RESPONSE, 'AI returned no subtasks.');
     }
 
     yield* normalizeOllamaStream(response.body, tools);

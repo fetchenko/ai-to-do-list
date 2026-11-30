@@ -1,3 +1,8 @@
+import {
+  AiTool,
+  PendingToolCall,
+} from '@/infrastructure/ai/tools/tool-call.types';
+import { AiStreamEvent } from '@/infrastructure/ai/types/ai-stream.types';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 

@@ -1,16 +1,7 @@
 import z from 'zod';
 
-import { AiRequestLock } from '@/infrastructure/ai/generations/ai-generation-lock';
-import { AiGenerationLog } from '@/infrastructure/ai/generations/ai-generation-log';
-import { AIProvider } from '@/infrastructure/ai/providers/ai-provider';
-import { AiTool } from '@/infrastructure/ai/tools/tool-call.types';
-import { normalizeApiEventError } from '@/infrastructure/ai/utils/normalize-api-event-error';
-import { normalizeCancelReason } from '@/infrastructure/ai/utils/normalize-cancel-reason';
-import {
-  AiGenerationServerShutdown,
-  AiGenerationTimeout,
-  AiInvalidResponseFormat,
-} from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 import { StreamEvent } from '@/shared/types/stream-event.types';
 
 const encoder = new TextEncoder();
@@ -82,9 +73,7 @@ export class StreamGeneration {
             const result = this.options.toolsEventSchema.safeParse(event.data);
 
             if (!result.success) {
-              throw new AiInvalidResponseFormat(
-                `AI returned an invalid event: ${result.error}`
-              );
+              throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', `AI returned an invalid event: ${result.error}`);
             }
 
             controller.enqueue(encodeEvent({ ...event, data: result.data }));
@@ -113,7 +102,7 @@ export class StreamGeneration {
       }
 
       const error = normalizeApiEventError(
-        new AiInvalidResponseFormat('AI stream ended unexpectedly')
+        new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'AI stream ended unexpectedly')
       );
 
       await this.options.generationLog?.fail({
@@ -154,7 +143,7 @@ export class StreamGeneration {
         controller.enqueue(
           encodeEvent({
             type: 'cancelled',
-            error: normalizeApiEventError(new AiGenerationTimeout()),
+            error: normalizeApiEventError(new AppError(ErrorCode.AI_GENERATION_TIMEOUT, 'AI generation timed out')),
           })
         );
         controller.close();
@@ -164,7 +153,7 @@ export class StreamGeneration {
         controller.enqueue(
           encodeEvent({
             type: 'cancelled',
-            error: normalizeApiEventError(new AiGenerationServerShutdown()),
+            error: normalizeApiEventError(new AppError(ErrorCode.AI_GENERATION_SERVER_SHUTDOWN, 'AI generation was interrupted by server shutdown')),
           })
         );
         controller.close();

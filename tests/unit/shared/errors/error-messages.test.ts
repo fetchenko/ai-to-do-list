@@ -37,7 +37,6 @@ describe('getFriendlyErrorMessage', () => {
   it('returns a friendly message for an AppError with a known code', () => {
     const error = new AppError(
       ErrorCode.AI_RATE_LIMIT,
-      429,
       'Internal rate-limit message'
     );
 
@@ -49,7 +48,6 @@ describe('getFriendlyErrorMessage', () => {
   it('returns the generic message for an AppError with an unknown code', () => {
     const error = new AppError(
       'UNRECOGNIZED_CODE' as ErrorCode,
-      500,
       'Internal error'
     );
 

@@ -15,7 +15,7 @@ export async function acquireAiRequestLock(
   const acquired = await tryAcquireLock(userId);
 
   if (!acquired) {
-    throw new AppError(ErrorCode.AI_LOCK_ACTIVE, 'AI already running', 'Another AI generation is already running for this user');
+    throw new AppError(ErrorCode.AI_LOCK_ACTIVE, 'An AI generation is already in progress.');
   }
 
   let releasePromise: Promise<void> | undefined;

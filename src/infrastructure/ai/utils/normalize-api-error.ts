@@ -1,7 +1,7 @@
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
+import { isAbortError } from '@/server/errors/utils/is-abort-error';
 import { ApiError } from '@/shared/errors/api-error.schema';
-import { AppError } from '@/shared/errors/app-error';
-import { ErrorCode } from '@/shared/errors/code';
-import { isAbortError } from '@/shared/errors/utils/is-abort-error';
 
 const DEFAULT_AI_ERROR_MESSAGE = 'AI generation failed';
 

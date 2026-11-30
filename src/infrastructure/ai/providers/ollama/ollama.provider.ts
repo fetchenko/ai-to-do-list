@@ -13,7 +13,7 @@ import {
   AiEmptyResponseError,
   AiInvalidResponseFormat,
   AiUnavailableError,
-} from '@/shared/errors/ai-app-error';
+} from '@/server/errors/ai-app-error';
 
 const OLLAMA_URL = 'http://localhost:11434';
 const OLLAMA_MODEL = 'qwen3:8b';

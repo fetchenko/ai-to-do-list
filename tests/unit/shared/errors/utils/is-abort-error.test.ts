@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isAbortError } from '@/shared/errors/utils/is-abort-error';
+import { isAbortError } from '@/server/errors/utils/is-abort-error';
 
 describe('isAbortError', () => {
   it('returns true for an AbortError DOMException', () => {

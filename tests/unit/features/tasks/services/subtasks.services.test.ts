@@ -1,9 +1,9 @@
 import { collect } from '@tests/utils/collect';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ClientError } from '@/client/errors/client-error';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
-import { ClientError } from '@/shared/errors/client-error';
-import { ErrorCode } from '@/shared/errors/code';
+import { ErrorCode } from '@/server/errors/code';
 
 describe('streamSubtasks', () => {
   beforeEach(() => {

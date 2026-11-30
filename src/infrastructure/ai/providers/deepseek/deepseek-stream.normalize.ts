@@ -11,7 +11,7 @@ import {
 } from '@/infrastructure/ai/tools/tool-call.types';
 import { AiStreamEvent } from '@/infrastructure/ai/types/ai-stream.types';
 import { readSseStream } from '@/infrastructure/ai/utils/read-sse-stream';
-import { AiInvalidResponseFormat } from '@/shared/errors/ai-app-error';
+import { AiInvalidResponseFormat } from '@/server/errors/ai-app-error';
 
 const DEEPSEEK_STREAM_FINISHED = '[DONE]';
 

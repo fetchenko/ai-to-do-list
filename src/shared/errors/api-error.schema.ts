@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { ErrorCode } from '@/shared/errors/code';
+import { ErrorCode } from '@/server/errors/code';
 
 export const apiErrorSchema = z.object({
   success: z.boolean().optional(),

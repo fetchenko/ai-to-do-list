@@ -1,4 +1,4 @@
-import { ErrorCode } from '@/shared/errors/code';
+import { ErrorCode } from '@/server/errors/code';
 
 export const ErrorHttpStatus: Record<ErrorCode, number> = {
   INVALID_REQUEST: 400,

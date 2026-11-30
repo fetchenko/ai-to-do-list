@@ -1,6 +1,6 @@
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 import { apiErrorSchema } from '@/shared/errors/api-error.schema';
-import { AppError } from '@/shared/errors/app-error';
-import { ErrorCode } from '@/shared/errors/code';
 
 export function parseApiError(error: unknown, status: number): AppError {
   const result = apiErrorSchema.safeParse(error);

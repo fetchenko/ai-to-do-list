@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { normalizeDeepSeekStream as normalizeDeepSeekStreamWithTool } from '@/infrastructure/ai/providers/deepseek/deepseek-stream.normalize';
 import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
-import { AiInvalidResponseFormat } from '@/shared/errors/ai-app-error';
+import { AiInvalidResponseFormat } from '@/server/errors/ai-app-error';
 
 function deepSeekChunk(
   choice: Record<string, unknown>,

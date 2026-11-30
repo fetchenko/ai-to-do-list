@@ -6,7 +6,7 @@ import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool
 import {
   AiGenerationError,
   AiInvalidResponseFormat,
-} from '@/shared/errors/ai-app-error';
+} from '@/server/errors/ai-app-error';
 
 function createStream(chunks: unknown[]): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();

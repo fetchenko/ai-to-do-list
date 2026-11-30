@@ -1,6 +1,6 @@
+import { ClientError } from '@/client/errors/client-error';
 import type { ParsedSupabaseError } from '@/infrastructure/supabase';
-import { ClientError } from '@/shared/errors/client-error';
-import { ErrorCode } from '@/shared/errors/code';
+import { ErrorCode } from '@/server/errors/code';
 
 /**
  * Converts a parsed Supabase error into a client-facing error.

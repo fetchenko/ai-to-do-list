@@ -1,5 +1,5 @@
-import { AppError } from '@/shared/errors/app-error';
-import { ErrorCode } from '@/shared/errors/code';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 const RETRYABLE_ERRORS = new Set<ErrorCode>([
   ErrorCode.AI_GENERATION_TIMEOUT,

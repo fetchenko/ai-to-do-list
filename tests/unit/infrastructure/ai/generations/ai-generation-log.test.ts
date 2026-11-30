@@ -6,7 +6,7 @@ import {
   completeAiGenerationLog,
   failAiGenerationLog,
 } from '@/infrastructure/ai/services/ai-log.admin.service';
-import { AI_GENERATION_CANCEL_CODES } from '@/shared/errors/code';
+import { AI_GENERATION_CANCEL_CODES } from '@/server/errors/code';
 
 vi.mock('@/infrastructure/ai/services/ai-log.admin.service', () => ({
   cancelAiGenerationLog: vi.fn(),

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
 import { parseToolCall } from '@/infrastructure/ai/tools/parse-tool-call';
-import { AiInvalidResponseFormat } from '@/shared/errors/ai-app-error';
+import { AiInvalidResponseFormat } from '@/server/errors/ai-app-error';
 
 describe('parseToolCall', () => {
   it('parses a create_subtask tool call', () => {

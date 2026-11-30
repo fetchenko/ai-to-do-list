@@ -1,6 +1,6 @@
-import { AppError } from '@/shared/errors/app-error';
-import { ClientError } from '@/shared/errors/client-error';
-import { ErrorCode } from '@/shared/errors/code';
+import { ClientError } from '@/client/errors/client-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 const ERROR_MESSAGES: Record<string, string> = {
   [ErrorCode.INVALID_REQUEST]:

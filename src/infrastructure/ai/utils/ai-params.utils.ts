@@ -2,7 +2,7 @@ import {
   RequestGenSubtasks,
   requestGenSubtasksSchema,
 } from '@/infrastructure/ai/schema/ai-request';
-import { ValidationRequestError } from '@/shared/errors/app-error';
+import { ValidationRequestError } from '@/server/errors/app-error';
 
 export async function parseAiParams(params: Promise<RequestGenSubtasks>) {
   const result = requestGenSubtasksSchema.safeParse(await params);

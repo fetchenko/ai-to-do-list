@@ -1,6 +1,6 @@
-import { AppError } from '@/shared/errors/app-error';
-import { ErrorCode } from '@/shared/errors/code';
-import { ErrorHttpStatus } from '@/shared/errors/http-status-map';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
+import { ErrorHttpStatus } from '@/server/errors/http-status-map';
 
 export class AiRateLimitsError extends AppError {
   constructor(details: unknown) {

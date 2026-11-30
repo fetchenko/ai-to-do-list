@@ -3,13 +3,13 @@ import { useCallback, useEffect, useRef } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
+import { ClientError } from '@/client/errors/client-error';
+import { parseApiEventError } from '@/client/errors/parse-api-event-error';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 import { AiGeneratedTask } from '@/features/tasks/types/tasks.types';
-import { ClientError } from '@/shared/errors/client-error';
-import { ErrorCode } from '@/shared/errors/code';
+import { ErrorCode } from '@/server/errors/code';
+import { isAbortError } from '@/server/errors/utils/is-abort-error';
 import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
-import { isAbortError } from '@/shared/errors/utils/is-abort-error';
-import { parseApiEventError } from '@/shared/errors/utils/parse-api-event-error';
 
 export function useSubtaskDrafts(
   taskId: string,

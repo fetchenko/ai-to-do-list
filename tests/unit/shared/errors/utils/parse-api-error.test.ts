@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { AppError } from '@/shared/errors/app-error';
-import { ErrorCode } from '@/shared/errors/code';
-import { parseApiError } from '@/shared/errors/utils/parse-api-error';
+import { parseApiError } from '@/client/errors/parse-api-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 describe('parseApiError', () => {
   it('parses a valid API error into an AppError', () => {

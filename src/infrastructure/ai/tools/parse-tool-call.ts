@@ -1,9 +1,5 @@
-import {
-  AiTool,
-  PendingToolCall,
-} from '@/infrastructure/ai/tools/tool-call.types';
-import { AiStreamEvent } from '@/infrastructure/ai/types/ai-stream.types';
-import { AiInvalidResponseFormat } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 export function parseToolCall(
   toolCall: PendingToolCall,
@@ -14,7 +10,7 @@ export function parseToolCall(
   );
 
   if (!tool) {
-    throw new AiInvalidResponseFormat(`Unexpected AI tool: ${toolCall.name}`);
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', `Unexpected AI tool: ${toolCall.name}`);
   }
 
   let argumentsObject: unknown;
@@ -22,7 +18,7 @@ export function parseToolCall(
   try {
     argumentsObject = JSON.parse(toolCall.arguments);
   } catch {
-    throw new AiInvalidResponseFormat('AI returned invalid tool arguments');
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'AI returned invalid tool arguments');
   }
 
   return {

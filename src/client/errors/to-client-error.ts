@@ -1,6 +1,6 @@
 import { ClientError } from '@/client/errors/client-error';
+import { ClientErrorCode } from '@/client/errors/code';
 import type { ParsedSupabaseError } from '@/infrastructure/supabase';
-import { ErrorCode } from '@/server/errors/code';
 
 /**
  * Converts a parsed Supabase error into a client-facing error.
@@ -9,7 +9,7 @@ import { ErrorCode } from '@/server/errors/code';
  */
 export function toClientError(error: ParsedSupabaseError | null): ClientError {
   if (!error) {
-    return new ClientError(ErrorCode.UNKNOWN, 'Something went wrong.');
+    return new ClientError(ClientErrorCode.UNKNOWN, 'Something went wrong.');
   }
 
   return new ClientError(error.code, error.message, error.metadata);

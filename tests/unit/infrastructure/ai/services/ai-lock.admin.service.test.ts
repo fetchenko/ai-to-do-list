@@ -1,10 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-import {
-  releaseRequestLock,
-  tryAcquireLock,
-} from '@/infrastructure/ai/services/ai-lock.admin.service';
-import { AiLockRequestFailedError } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),

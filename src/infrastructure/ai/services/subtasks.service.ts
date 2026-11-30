@@ -57,7 +57,7 @@ export async function generateSubtasksForTask({
     const result = subtasksResponseSchema.safeParse(data);
 
     if (!result.success) {
-      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', `Invalid subtasks response: ${result.error}`);
+      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
     }
 
     await aiGenerationLog?.complete({ metadata });

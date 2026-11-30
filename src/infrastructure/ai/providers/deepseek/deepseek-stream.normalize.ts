@@ -1,17 +1,5 @@
-import { normalizeDeepseekUsage } from '@/infrastructure/ai/providers/deepseek/deepseek.normalize';
-import {
-  DeepSeekStreamChunk,
-  deepSeekStreamChunkSchema,
-} from '@/infrastructure/ai/providers/deepseek/deepseek.schema';
-import { parseToolCall } from '@/infrastructure/ai/tools/parse-tool-call';
-import { ToolCallAccumulator } from '@/infrastructure/ai/tools/tool-call-accumulator';
-import {
-  AiTool,
-  ToolCallAccumulatorResult,
-} from '@/infrastructure/ai/tools/tool-call.types';
-import { AiStreamEvent } from '@/infrastructure/ai/types/ai-stream.types';
-import { readSseStream } from '@/infrastructure/ai/utils/read-sse-stream';
-import { AiInvalidResponseFormat } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 const DEEPSEEK_STREAM_FINISHED = '[DONE]';
 
@@ -21,15 +9,13 @@ function parseDeepSeekStreamChunk(rawChunk: string): DeepSeekStreamChunk {
   try {
     parsed = JSON.parse(rawChunk);
   } catch {
-    throw new AiInvalidResponseFormat('DeepSeek returned invalid JSON');
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'DeepSeek returned invalid JSON');
   }
 
   const result = deepSeekStreamChunkSchema.safeParse(parsed);
 
   if (!result.success) {
-    throw new AiInvalidResponseFormat(
-      'DeepSeek returned an invalid stream chunk'
-    );
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'DeepSeek returned an invalid stream chunk');
   }
 
   return result.data;
@@ -75,9 +61,7 @@ export async function* normalizeDeepSeekStream(
       finishReason === 'content_filter' ||
       finishReason === 'insufficient_system_resource'
     ) {
-      throw new AiInvalidResponseFormat(
-        `DeepSeek stopped the response because of reason: ${finishReason}`
-      );
+      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', `DeepSeek stopped the response because of reason: ${finishReason}`);
     }
 
     for (const toolCall of choice.delta.tool_calls ?? []) {
@@ -126,6 +110,6 @@ export async function* normalizeDeepSeekStream(
   }
 
   if (!streamCompleted) {
-    throw new AiInvalidResponseFormat('DeepSeek stream ended unexpectedly');
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'DeepSeek stream ended unexpectedly');
   }
 }

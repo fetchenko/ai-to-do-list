@@ -9,9 +9,7 @@ describe('normalizeApiEventError', () => {
   it('normalizes an AppError and derives its HTTP status from the code', () => {
     expect(
       normalizeApiEventError(
-        new AppError(ErrorCode.AI_UNAVAILABLE, 'Provider unavailable', {
-          provider: 'deepseek',
-        })
+        new AppError(ErrorCode.AI_UNAVAILABLE, 'AI service is currently unavailable. Please try again later.')
       )
     ).toEqual({
       code: ErrorCode.AI_UNAVAILABLE,
@@ -26,7 +24,7 @@ describe('normalizeApiEventError', () => {
 
     expect(normalizeApiEventError(error)).toEqual({
       code: ErrorCode.AI_GENERATION_TIMEOUT,
-      message: 'AI request timed out',
+      message: 'AI generation timed out. Please try again.',
       status: ErrorHttpStatus[ErrorCode.AI_GENERATION_TIMEOUT],
     });
   });
@@ -34,7 +32,7 @@ describe('normalizeApiEventError', () => {
   it('normalizes an unknown error as a generation failure', () => {
     expect(normalizeApiEventError(new Error('provider failed'))).toEqual({
       code: ErrorCode.AI_GENERATION_FAILED,
-      message: 'AI generation failed',
+      message: 'Failed to generate subtasks. Please try again.',
       status: ErrorHttpStatus[ErrorCode.AI_GENERATION_FAILED],
     });
   });

@@ -4,10 +4,10 @@ import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import { ClientError } from '@/client/errors/client-error';
+import { ClientErrorCode } from '@/client/errors/code';
 import { parseApiEventError } from '@/client/errors/parse-api-event-error';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 import { AiGeneratedTask } from '@/features/tasks/types/tasks.types';
-import { ErrorCode } from '@/server/errors/code';
 import { isAbortError } from '@/server/errors/utils/is-abort-error';
 import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
 
@@ -21,7 +21,7 @@ export function useSubtaskDrafts(
     mutationFn: async (signal: AbortSignal) => {
       if (!taskId) {
         throw new ClientError(
-          ErrorCode.INVALID_REQUEST,
+          ClientErrorCode.INVALID_REQUEST,
           'Select a task before generating subtasks.'
         );
       }

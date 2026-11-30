@@ -118,7 +118,7 @@ describe('POST /api/tasks/[taskId]/subtasks/generate/route', () => {
     expect(body).toEqual({
       error: {
         code: 'AI_GENERATION_FAILED',
-        message: 'Failed to generate subtasks. Please try again.',
+        message: 'Failed to generate subtasks.',
       },
     });
   });

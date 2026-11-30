@@ -268,7 +268,7 @@ describe('normalizeDeepSeekStream', () => {
     ]);
 
     await expect(collect(normalizeDeepSeekStream(stream))).rejects.toEqual(
-      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.')
+      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.')
     );
   });
 
@@ -278,7 +278,7 @@ describe('normalizeDeepSeekStream', () => {
     ]);
 
     await expect(collect(normalizeDeepSeekStream(stream))).rejects.toEqual(
-      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.')
+      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.')
     );
   });
 
@@ -291,7 +291,7 @@ describe('normalizeDeepSeekStream', () => {
     ]);
 
     await expect(collect(normalizeDeepSeekStream(stream))).rejects.toEqual(
-      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.')
+      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.')
     );
   });
 
@@ -301,7 +301,7 @@ describe('normalizeDeepSeekStream', () => {
     ]);
 
     await expect(collect(normalizeDeepSeekStream(stream))).rejects.toEqual(
-      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.')
+      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.')
     );
   });
 });

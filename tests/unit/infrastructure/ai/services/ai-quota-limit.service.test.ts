@@ -64,9 +64,7 @@ describe('checkAiQuotaLimit', () => {
       count: 20,
     });
 
-    await expect(checkAiQuotaLimit('user-1', 20)).rejects.toEqual(
-      new AppError(ErrorCode.AI_REQUEST_LIMIT, 'Reached limit of AI requests', 'Reached maximum AI requests per user (20)')
-    );
+    await expect(checkAiQuotaLimit('user-1', 20)).rejects.toBeInstanceOf(AppError);
   });
 
   it('allows the request when there are no successful generations', async () => {

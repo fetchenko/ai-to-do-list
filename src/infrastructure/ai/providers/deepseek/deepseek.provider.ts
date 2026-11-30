@@ -48,7 +48,7 @@ export default class DeepSeekProvider implements AIProvider {
     const result = deepSeekResponseSchema.safeParse(parsedResponse);
 
     if (!result.success) {
-      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', `Invalid format of Deepseek response: ${result.error}`);
+      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
     }
 
     return normalizeDeepseekResponse(result.data);
@@ -84,13 +84,11 @@ export default class DeepSeekProvider implements AIProvider {
     });
 
     if (!response.ok) {
-      const body = await response.text();
-
-      throw new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', body);
+        throw new AppError(ErrorCode.AI_UNAVAILABLE, 'AI service is currently unavailable. Please try again later.');
     }
 
     if (!response.body) {
-      throw new AppError(ErrorCode.AI_EMPTY_RESPONSE, 'AI response is empty', 'DeepSeek response has no body');
+      throw new AppError(ErrorCode.AI_EMPTY_RESPONSE, 'AI returned no subtasks. Please try again.');
     }
 
     yield* normalizeDeepSeekStream(response.body, tools);

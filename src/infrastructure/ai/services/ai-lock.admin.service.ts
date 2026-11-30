@@ -11,7 +11,7 @@ export async function tryAcquireLock(userId: string) {
   );
 
   if (error) {
-    throw new AppError(ErrorCode.AI_LOCK_REQUEST_FAILED, 'Failed to request lock status', error);
+    throw new AppError(ErrorCode.AI_LOCK_REQUEST_FAILED, 'Failed to check AI generation status. Please try again.');
   }
 
   return lockAcquired;

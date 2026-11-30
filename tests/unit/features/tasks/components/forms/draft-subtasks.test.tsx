@@ -7,9 +7,8 @@ import { DraftSubtasks } from '@/features/tasks/components/forms/draft-subtasks-
 import { useAddSubtasks } from '@/features/tasks/hooks/use-add-subtasks';
 import { useSubtaskDrafts } from '@/features/tasks/hooks/use-subtask-drafts';
 import type { AiGeneratedTask, Task } from '@/features/tasks/types/tasks.types';
-import { AppError } from '@/server/errors/app-error';
+import { AppError, ValidationRequestError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
-import { ValidationRequestError } from '@/server/errors/app-error';
 
 vi.mock('@/features/tasks/hooks/use-subtask-drafts', () => ({
   useSubtaskDrafts: vi.fn(),

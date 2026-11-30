@@ -30,7 +30,7 @@ export class ToolCallAccumulator {
     }
 
     if (delta.index < this.current.index) {
-      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'AI returned tool calls out of order');
+      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
     }
 
     if (delta.index !== this.current.index) {

@@ -61,7 +61,7 @@ describe('parseToolCall', () => {
         },
         [createSubtaskTool]
       )
-    ).toThrow(new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'Unexpected AI tool: delete_task'));
+    ).toThrow(new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.'));
   });
 
   it('rejects malformed JSON arguments', () => {
@@ -76,7 +76,7 @@ describe('parseToolCall', () => {
         [createSubtaskTool]
       )
     ).toThrow(
-      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'AI returned invalid tool arguments')
+      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.')
     );
   });
 

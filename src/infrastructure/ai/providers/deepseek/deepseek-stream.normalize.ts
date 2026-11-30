@@ -22,13 +22,13 @@ function parseDeepSeekStreamChunk(rawChunk: string): DeepSeekStreamChunk {
   try {
     parsed = JSON.parse(rawChunk);
   } catch {
-    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
   }
 
   const result = deepSeekStreamChunkSchema.safeParse(parsed);
 
   if (!result.success) {
-    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
   }
 
   return result.data;
@@ -74,7 +74,7 @@ export async function* normalizeDeepSeekStream(
       finishReason === 'content_filter' ||
       finishReason === 'insufficient_system_resource'
     ) {
-      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
+      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
     }
 
     for (const toolCall of choice.delta.tool_calls ?? []) {
@@ -123,6 +123,6 @@ export async function* normalizeDeepSeekStream(
   }
 
   if (!streamCompleted) {
-    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
   }
 }

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { ClientErrorCode } from '@/client/errors/code';
 import { toClientError } from '@/client/errors/to-client-error';
 import type { ParsedSupabaseError } from '@/infrastructure/supabase';
-import { ErrorCode } from '@/server/errors/code';
 
 describe('toClientError', () => {
   it('preserves database error code, message, and metadata', () => {
@@ -25,11 +25,11 @@ describe('toClientError', () => {
     expect(result.metadata).toBe(parsedError.metadata);
   });
 
-  it('returns an unknown client error when parsing fails', () => {
+  it('returns a client-specific unknown error when parsing fails', () => {
     const result = toClientError(null);
 
     expect(result.name).toBe('ClientError');
-    expect(result.code).toBe(ErrorCode.UNKNOWN);
+    expect(result.code).toBe(ClientErrorCode.UNKNOWN);
     expect(result.message).toBe('Something went wrong.');
     expect(result.metadata).toBeUndefined();
   });

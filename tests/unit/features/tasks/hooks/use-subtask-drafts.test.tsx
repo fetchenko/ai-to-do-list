@@ -5,12 +5,12 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ClientError } from '@/client/errors/client-error';
+import { ClientErrorCode } from '@/client/errors/code';
 import { useSubtaskDrafts } from '@/features/tasks/hooks/use-subtask-drafts';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 import type { SubtaskStreamEvent } from '@/features/tasks/types/subtask-stream-event.types';
 import type { AiGeneratedTask } from '@/features/tasks/types/tasks.types';
 import { AiUnavailableError } from '@/server/errors/ai-app-error';
-import { ErrorCode } from '@/server/errors/code';
 
 vi.mock('@/features/tasks/services/subtasks.service', () => ({
   streamSubtasks: vi.fn(),
@@ -294,7 +294,7 @@ describe('useSubtaskDrafts', () => {
       await waitFor(() => {
         expect(result.current.error).toEqual(
           new ClientError(
-            ErrorCode.INVALID_REQUEST,
+            ClientErrorCode.INVALID_INPUT,
             'Select a task before generating subtasks.'
           )
         );

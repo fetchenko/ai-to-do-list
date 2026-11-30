@@ -84,7 +84,7 @@ describe('StreamGeneration', () => {
     const error = {
       status: 502,
       code: 'AI_GENERATION_FAILED',
-      message: 'AI generation failed',
+      message: 'Failed to generate subtasks. Please try again.',
     };
     const provider = createProvider([]);
     provider.stream = vi.fn(async function* () {
@@ -324,7 +324,7 @@ describe('StreamGeneration', () => {
         error: {
               status: 502,
           code: 'AI_GENERATION_FAILED',
-          message: 'AI generation failed',
+          message: 'Failed to generate subtasks. Please try again.',
         },
       },
     ]);

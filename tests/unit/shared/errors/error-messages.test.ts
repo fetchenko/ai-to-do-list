@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
 import { ClientError } from '@/client/errors/client-error';
-import { ClientErrorCode } from '@/client/errors/code';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
 
 describe('getFriendlyErrorMessage', () => {
-  it('returns the original message for a ClientError with a known code', () => {
+  it('returns the original message for a ClientError with a database code', () => {
     const error = new ClientError(
       '23505',
       'Rate limited by Supabase'

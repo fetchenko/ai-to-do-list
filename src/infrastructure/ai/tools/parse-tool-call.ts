@@ -15,7 +15,7 @@ export function parseToolCall(
   );
 
   if (!tool) {
-    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', `Unexpected AI tool: ${toolCall.name}`);
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
   }
 
   let argumentsObject: unknown;
@@ -23,7 +23,7 @@ export function parseToolCall(
   try {
     argumentsObject = JSON.parse(toolCall.arguments);
   } catch {
-    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'AI returned invalid tool arguments');
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
   }
 
   return {

@@ -255,7 +255,6 @@ describe('useSubtaskDrafts', () => {
           {
             type: 'error',
             error: {
-              success: false,
               status: 503,
               code: 'AI_UNAVAILABLE',
               message: 'AI unavailable',

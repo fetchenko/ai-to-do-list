@@ -2,6 +2,7 @@ import { generateKeyBetween } from 'fractional-indexing';
 
 import { API_ROUTES } from '@/app/config/api-routes';
 import { ClientError } from '@/client/errors/client-error';
+import { ClientErrorCode } from '@/client/errors/code';
 import { parseApiError } from '@/client/errors/parse-api-error';
 import { toClientError } from '@/client/errors/to-client-error';
 import { mapTaskInsertToDb } from '@/features/tasks/mappers/map-task-to-db';
@@ -15,7 +16,6 @@ import {
 } from '@/features/tasks/types/tasks.types';
 import { parseSupabaseError } from '@/infrastructure/supabase';
 import { createClient } from '@/infrastructure/supabase/client';
-import { ErrorCode } from '@/server/errors/code';
 import { readJsonStream } from '@/shared/streams/read-json-stream';
 
 export async function* streamSubtasks(
@@ -37,7 +37,7 @@ export async function* streamSubtasks(
 
   if (!response.body) {
     throw new ClientError(
-      ErrorCode.AI_EMPTY_RESPONSE,
+      ClientErrorCode.AI_EMPTY_RESPONSE,
       "We couldn't receive the generated subtasks."
     );
   }
@@ -64,14 +64,14 @@ export async function generateSubtasks(
 
   if (!success) {
     throw new ClientError(
-      ErrorCode.AI_INVALID_RESPONSE_FORMAT,
+      ClientErrorCode.AI_INVALID_RESPONSE_FORMAT,
       "We couldn't read the generated subtasks."
     );
   }
 
   if (!parsed.subtasks?.length) {
     throw new ClientError(
-      ErrorCode.AI_EMPTY_RESPONSE,
+      ClientErrorCode.AI_EMPTY_RESPONSE,
       'No subtasks were found for this task. Try making the task description more specific.'
     );
   }
@@ -94,7 +94,7 @@ export async function saveSubtasks(
     const result = taskSchema.safeParse(subtask);
     if (!result.success) {
       throw new ClientError(
-        ErrorCode.INVALID_REQUEST,
+        ClientErrorCode.INVALID_REQUEST,
         "Some generated subtasks contain invalid information and couldn't be saved."
       );
     }

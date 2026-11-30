@@ -6,19 +6,15 @@ import {
 import { parseToolCall } from '@/infrastructure/ai/tools/parse-tool-call';
 import { AiTool } from '@/infrastructure/ai/tools/tool-call.types';
 import { AiStreamEvent } from '@/infrastructure/ai/types/ai-stream.types';
-import {
-  AiGenerationError,
-  AiInvalidResponseFormat,
-} from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 import { readJsonStream } from '@/shared/streams/read-json-stream';
 
 function parseOllamaStreamChunk(rawChunk: unknown): OllamaStreamChunk {
   const result = ollamaStreamChunkSchema.safeParse(rawChunk);
 
   if (!result.success) {
-    throw new AiInvalidResponseFormat(
-      'Ollama returned an invalid stream chunk'
-    );
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
   }
 
   return result.data;
@@ -35,7 +31,7 @@ export async function* normalizeOllamaStream(
     const chunk = parseOllamaStreamChunk(rawChunk);
 
     if ('error' in chunk) {
-      throw new AiGenerationError(`Ollama stream error: ${chunk.error}`);
+      throw new AppError(ErrorCode.AI_GENERATION_FAILED, 'Failed to generate subtasks.');
     }
 
     if (chunk.done) {
@@ -72,6 +68,6 @@ export async function* normalizeOllamaStream(
   }
 
   if (!streamCompleted) {
-    throw new AiInvalidResponseFormat('Ollama stream ended unexpectedly');
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
   }
 }

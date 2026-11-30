@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { checkAiQuotaLimit } from '@/infrastructure/ai/services/ai-quota-limit.admin.service';
-import { AiRequestLimitError } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 const mocks = vi.hoisted(() => ({
   from: vi.fn(),
@@ -63,9 +64,7 @@ describe('checkAiQuotaLimit', () => {
       count: 20,
     });
 
-    await expect(checkAiQuotaLimit('user-1', 20)).rejects.toBeInstanceOf(
-      AiRequestLimitError
-    );
+    await expect(checkAiQuotaLimit('user-1', 20)).rejects.toBeInstanceOf(AppError);
   });
 
   it('allows the request when there are no successful generations', async () => {

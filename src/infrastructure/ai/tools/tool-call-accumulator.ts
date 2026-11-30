@@ -3,7 +3,8 @@ import {
   ToolCallAccumulatorResult,
   ToolCallDelta,
 } from '@/infrastructure/ai/tools/tool-call.types';
-import { AiInvalidResponseFormat } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 /**
  * Temporary implementation.
@@ -29,7 +30,7 @@ export class ToolCallAccumulator {
     }
 
     if (delta.index < this.current.index) {
-      throw new AiInvalidResponseFormat('AI returned tool calls out of order');
+      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
     }
 
     if (delta.index !== this.current.index) {

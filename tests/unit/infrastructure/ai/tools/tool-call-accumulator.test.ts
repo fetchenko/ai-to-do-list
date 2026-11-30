@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { ToolCallAccumulator } from '@/infrastructure/ai/tools/tool-call-accumulator';
-import { AiInvalidResponseFormat } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 describe('ToolCallAccumulator', () => {
   it('starts accumulating a tool call', () => {
@@ -163,7 +164,7 @@ describe('ToolCallAccumulator', () => {
           arguments: '{}',
         },
       })
-    ).toThrow(AiInvalidResponseFormat);
+    ).toThrow(AppError);
   });
 
   it('starts accumulating the next call after the index changes', () => {

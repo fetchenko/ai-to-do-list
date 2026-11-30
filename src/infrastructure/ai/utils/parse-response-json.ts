@@ -1,33 +1,25 @@
-import {
-  AiGenerationError,
-  AiInvalidResponseFormat,
-  AiRateLimitsError,
-  AiUnavailableError,
-} from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 import { ErrorHttpStatus } from '@/server/errors/http-status-map';
 
 export async function parseResponseJson(response: Response): Promise<unknown> {
   if (!response.ok) {
-    const error = await response.text();
-    const errorDetails = `Failed with error: ${error}, status: ${response.status} `;
-
     if (response.status === ErrorHttpStatus[ErrorCode.AI_RATE_LIMIT]) {
-      throw new AiRateLimitsError(errorDetails);
+      throw new AppError(ErrorCode.AI_RATE_LIMIT, 'Too many AI requests.');
     }
     if (response.status >= ErrorHttpStatus[ErrorCode.AI_UNAVAILABLE]) {
-      throw new AiUnavailableError(errorDetails);
+      throw new AppError(ErrorCode.AI_UNAVAILABLE, 'AI service is currently unavailable.');
     }
 
-    throw new AiGenerationError(errorDetails);
+    throw new AppError(ErrorCode.AI_GENERATION_FAILED, 'Failed to generate subtasks.');
   }
 
   let body;
 
   try {
     body = await response.json();
-  } catch (error) {
-    throw new AiInvalidResponseFormat(`Failed to parse response: ${error}`);
+  } catch {
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
   }
 
   return body;

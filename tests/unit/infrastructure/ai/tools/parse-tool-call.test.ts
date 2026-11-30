@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
 import { parseToolCall } from '@/infrastructure/ai/tools/parse-tool-call';
-import { AiInvalidResponseFormat } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 describe('parseToolCall', () => {
   it('parses a create_subtask tool call', () => {
@@ -60,7 +61,7 @@ describe('parseToolCall', () => {
         },
         [createSubtaskTool]
       )
-    ).toThrow(new AiInvalidResponseFormat('Unexpected AI tool: delete_task'));
+    ).toThrow(new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.'));
   });
 
   it('rejects malformed JSON arguments', () => {
@@ -75,7 +76,7 @@ describe('parseToolCall', () => {
         [createSubtaskTool]
       )
     ).toThrow(
-      new AiInvalidResponseFormat('AI returned invalid tool arguments')
+      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.')
     );
   });
 

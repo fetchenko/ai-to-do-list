@@ -9,11 +9,8 @@ import {
   NormilizedAiResponse,
 } from '@/infrastructure/ai/types/ai.types';
 import { parseResponseJson } from '@/infrastructure/ai/utils/parse-response-json';
-import {
-  AiEmptyResponseError,
-  AiInvalidResponseFormat,
-  AiUnavailableError,
-} from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 import { aiEnv } from '@/shared/env/ai-env';
 
 const DEFAULT_DEEPSEEK_QUOTA_LIMIT = 20;
@@ -51,9 +48,7 @@ export default class DeepSeekProvider implements AIProvider {
     const result = deepSeekResponseSchema.safeParse(parsedResponse);
 
     if (!result.success) {
-      throw new AiInvalidResponseFormat(
-        `Invalid format of Deepseek response: ${result.error}`
-      );
+      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
     }
 
     return normalizeDeepseekResponse(result.data);
@@ -89,13 +84,11 @@ export default class DeepSeekProvider implements AIProvider {
     });
 
     if (!response.ok) {
-      const body = await response.text();
-
-      throw new AiUnavailableError(body);
+      throw new AppError(ErrorCode.AI_UNAVAILABLE, 'AI service is currently unavailable.');
     }
 
     if (!response.body) {
-      throw new AiEmptyResponseError('DeepSeek response has no body');
+      throw new AppError(ErrorCode.AI_EMPTY_RESPONSE, 'AI returned no subtasks.');
     }
 
     yield* normalizeDeepSeekStream(response.body, tools);

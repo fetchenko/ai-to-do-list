@@ -12,7 +12,8 @@ import { createAiGenerationLog } from '@/infrastructure/ai/services/ai-log.admin
 import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
 import { normalizeApiError } from '@/infrastructure/ai/utils/normalize-api-error';
 import { DbTaskForSubtaskGeneration } from '@/infrastructure/supabase/types/database-task.types';
-import { AiInvalidResponseFormat } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 const SUBTASK_GENERATION_FEATURE = 'generate-subtasks';
 
@@ -56,9 +57,7 @@ export async function generateSubtasksForTask({
     const result = subtasksResponseSchema.safeParse(data);
 
     if (!result.success) {
-      throw new AiInvalidResponseFormat(
-        `Invalid subtasks response: ${result.error}`
-      );
+      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
     }
 
     await aiGenerationLog?.complete({ metadata });

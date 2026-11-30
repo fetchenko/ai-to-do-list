@@ -10,7 +10,8 @@ import { useSubtaskDrafts } from '@/features/tasks/hooks/use-subtask-drafts';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 import type { SubtaskStreamEvent } from '@/features/tasks/types/subtask-stream-event.types';
 import type { AiGeneratedTask } from '@/features/tasks/types/tasks.types';
-import { AiUnavailableError } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 vi.mock('@/features/tasks/services/subtasks.service', () => ({
   streamSubtasks: vi.fn(),
@@ -226,7 +227,7 @@ describe('useSubtaskDrafts', () => {
 
   describe('errors', () => {
     it('handles thrown stream errors', async () => {
-      const error = new AiUnavailableError('AI failed');
+      const error = new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', 'AI failed');
 
       mockedStreamSubtasks.mockImplementation(() =>
         (async function* () {
@@ -274,7 +275,7 @@ describe('useSubtaskDrafts', () => {
 
       await waitFor(() => {
         expect(result.current.error).toEqual(
-          new AiUnavailableError('AI unavailable')
+          new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', 'AI unavailable')
         );
       });
     });
@@ -306,7 +307,7 @@ describe('useSubtaskDrafts', () => {
 
   describe('retry', () => {
     it('retries after an error and receives new drafts', async () => {
-      const error = new AiUnavailableError('AI failed');
+      const error = new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', 'AI failed');
 
       mockedStreamSubtasks
         .mockImplementationOnce(() =>
@@ -355,7 +356,7 @@ describe('useSubtaskDrafts', () => {
     });
 
     it('clears error immediately when retry starts', async () => {
-      const error = new AiUnavailableError('Initial failure');
+      const error = new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', 'Initial failure');
 
       mockedStreamSubtasks
         .mockImplementationOnce(() =>
@@ -395,7 +396,7 @@ describe('useSubtaskDrafts', () => {
 
   describe('discard', () => {
     it('resets the mutation state on discard', async () => {
-      const error = new AiUnavailableError('AI failed');
+      const error = new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', 'AI failed');
 
       mockedStreamSubtasks.mockImplementation(() =>
         (async function* () {

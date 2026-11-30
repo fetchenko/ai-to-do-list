@@ -7,8 +7,8 @@ import { DraftSubtasks } from '@/features/tasks/components/forms/draft-subtasks-
 import { useAddSubtasks } from '@/features/tasks/hooks/use-add-subtasks';
 import { useSubtaskDrafts } from '@/features/tasks/hooks/use-subtask-drafts';
 import type { AiGeneratedTask, Task } from '@/features/tasks/types/tasks.types';
-import { AiUnavailableError } from '@/server/errors/ai-app-error';
-import { ValidationRequestError } from '@/server/errors/app-error';
+import { AppError, ValidationRequestError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 vi.mock('@/features/tasks/hooks/use-subtask-drafts', () => ({
   useSubtaskDrafts: vi.fn(),
@@ -363,7 +363,7 @@ describe('DraftSubtasks', () => {
   describe('errors', () => {
     it('renders a generation error', () => {
       configureDraftHook({
-        error: new AiUnavailableError('AI unavailable'),
+        error: new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', 'AI unavailable'),
       });
 
       renderComponent();
@@ -376,7 +376,7 @@ describe('DraftSubtasks', () => {
 
     it('shows Retry for a retryable error', () => {
       configureDraftHook({
-        error: new AiUnavailableError('AI unavailable'),
+        error: new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', 'AI unavailable'),
       });
 
       renderComponent();
@@ -386,7 +386,7 @@ describe('DraftSubtasks', () => {
 
     it('calls retry when Retry is clicked', async () => {
       configureDraftHook({
-        error: new AiUnavailableError('AI unavailable'),
+        error: new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', 'AI unavailable'),
       });
 
       renderComponent();
@@ -412,7 +412,7 @@ describe('DraftSubtasks', () => {
 
     it('dismisses the error', async () => {
       configureDraftHook({
-        error: new AiUnavailableError('AI unavailable'),
+        error: new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', 'AI unavailable'),
       });
 
       renderComponent();
@@ -426,7 +426,7 @@ describe('DraftSubtasks', () => {
 
     it('keeps streamed drafts when an error occurs', async () => {
       configureDraftHook({
-        error: new AiUnavailableError('AI unavailable'),
+        error: new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', 'AI unavailable'),
       });
 
       renderComponent();

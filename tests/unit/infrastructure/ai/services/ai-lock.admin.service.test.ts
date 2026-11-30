@@ -4,7 +4,8 @@ import {
   releaseRequestLock,
   tryAcquireLock,
 } from '@/infrastructure/ai/services/ai-lock.admin.service';
-import { AiLockRequestFailedError } from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
@@ -39,7 +40,7 @@ describe('ai-lock.admin.service', () => {
     mocks.rpc.mockResolvedValue({ data: null, error });
 
     await expect(tryAcquireLock('user-1')).rejects.toEqual(
-      new AiLockRequestFailedError(error)
+      new AppError(ErrorCode.AI_LOCK_REQUEST_FAILED, 'Failed to check AI generation status. Please try again.')
     );
   });
 

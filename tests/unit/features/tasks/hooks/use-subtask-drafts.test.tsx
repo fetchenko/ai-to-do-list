@@ -294,7 +294,7 @@ describe('useSubtaskDrafts', () => {
       await waitFor(() => {
         expect(result.current.error).toEqual(
           new ClientError(
-            ClientErrorCode.INVALID_REQUEST,
+            ClientErrorCode.INVALID_INPUT,
             'Select a task before generating subtasks.'
           )
         );

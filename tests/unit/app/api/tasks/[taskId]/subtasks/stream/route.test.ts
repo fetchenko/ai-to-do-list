@@ -128,7 +128,7 @@ describe('POST /api/tasks/[taskId]/subtasks/stream/route', () => {
     mocks.checkAiQuotaLimit.mockRejectedValue(error);
     mocks.normalizeApiError.mockReturnValue({
       code: ErrorCode.AI_REQUEST_LIMIT,
-      message: 'AI request limit reached. Please try again later.',
+      message: 'AI request limit reached.',
       success: false,
     });
     const request = new Request(
@@ -144,7 +144,7 @@ describe('POST /api/tasks/[taskId]/subtasks/stream/route', () => {
     expect(await response.json()).toEqual({
       error: {
         code: ErrorCode.AI_REQUEST_LIMIT,
-        message: 'AI request limit reached. Please try again later.',
+        message: 'AI request limit reached.',
         success: false,
       },
     });

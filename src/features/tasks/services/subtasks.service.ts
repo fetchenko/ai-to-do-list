@@ -30,7 +30,7 @@ export async function* streamSubtasks(
 
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    const error = parseApiError(body?.error, response.status);
+    const error = parseApiError(body?.error);
 
     throw new ClientError(error.code, error.message);
   }
@@ -54,7 +54,7 @@ export async function generateSubtasks(
 
   if (!res.ok) {
     const body = await res.json().catch(() => null);
-    const error = parseApiError(body?.error, res.status);
+    const error = parseApiError(body?.error);
 
     throw new ClientError(error.code, error.message);
   }

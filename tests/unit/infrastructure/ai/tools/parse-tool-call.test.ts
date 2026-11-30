@@ -1,3 +1,7 @@
+import { describe, expect, it } from 'vitest';
+
+import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
+import { parseToolCall } from '@/infrastructure/ai/tools/parse-tool-call';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 

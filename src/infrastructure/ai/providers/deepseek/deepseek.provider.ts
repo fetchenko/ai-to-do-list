@@ -88,7 +88,7 @@ export default class DeepSeekProvider implements AIProvider {
     }
 
     if (!response.body) {
-      throw new AppError(ErrorCode.AI_EMPTY_RESPONSE, 'AI returned no subtasks. Please try again.');
+      throw new AppError(ErrorCode.AI_EMPTY_RESPONSE, 'AI returned no subtasks.');
     }
 
     yield* normalizeDeepSeekStream(response.body, tools);

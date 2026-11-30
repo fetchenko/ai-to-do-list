@@ -8,7 +8,7 @@ export async function parseResponseJson(response: Response): Promise<unknown> {
     const errorDetails = `Failed with error: ${error}, status: ${response.status} `;
 
     if (response.status === ErrorHttpStatus[ErrorCode.AI_RATE_LIMIT]) {
-      throw new AppError(ErrorCode.AI_RATE_LIMIT, 'AI request rate limit exceeded', errorDetails);
+      throw new AppError(ErrorCode.AI_RATE_LIMIT, 'Failed to generate subtasks by AI', errorDetails);
     }
     if (response.status >= ErrorHttpStatus[ErrorCode.AI_UNAVAILABLE]) {
       throw new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', errorDetails);

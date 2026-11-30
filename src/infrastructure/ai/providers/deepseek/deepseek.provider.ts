@@ -84,7 +84,7 @@ export default class DeepSeekProvider implements AIProvider {
     });
 
     if (!response.ok) {
-        throw new AppError(ErrorCode.AI_UNAVAILABLE, 'AI service is currently unavailable. Please try again later.');
+      throw new AppError(ErrorCode.AI_UNAVAILABLE, 'AI service is currently unavailable. Please try again later.');
     }
 
     if (!response.body) {

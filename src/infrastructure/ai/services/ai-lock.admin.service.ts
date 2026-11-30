@@ -1,3 +1,4 @@
+import { supabaseAdmin } from '@/infrastructure/supabase/admin';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 

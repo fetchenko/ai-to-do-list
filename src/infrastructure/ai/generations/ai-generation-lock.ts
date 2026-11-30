@@ -1,3 +1,7 @@
+import {
+  releaseRequestLock,
+  tryAcquireLock,
+} from '@/infrastructure/ai/services/ai-lock.admin.service';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 

@@ -1,3 +1,8 @@
+import { collect } from '@tests/utils/collect';
+import { describe, expect, it } from 'vitest';
+
+import { normalizeOllamaStream as normalizeOllamaStreamWithTool } from '@/infrastructure/ai/providers/ollama/ollama-stream.normalize';
+import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 

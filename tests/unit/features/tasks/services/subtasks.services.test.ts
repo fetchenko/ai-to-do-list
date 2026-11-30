@@ -82,7 +82,7 @@ describe('streamSubtasks', () => {
 
     await expect(collect(streamSubtasks('task-1'))).rejects.toEqual(
       new ClientError(
-        ClientErrorCode.AI_EMPTY_RESPONSE,
+        ClientErrorCode.EMPTY_RESPONSE,
         "We couldn't receive the generated subtasks."
       )
     );

@@ -21,7 +21,6 @@ export function normalizeApiError(err: unknown): ApiError {
   }
 
   return {
-    success: false,
     code: ErrorCode.AI_GENERATION_FAILED,
     message: DEFAULT_AI_ERROR_MESSAGE,
   };

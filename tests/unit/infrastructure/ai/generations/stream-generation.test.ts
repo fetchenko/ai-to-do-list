@@ -84,7 +84,7 @@ describe('StreamGeneration', () => {
     const error = {
       status: 502,
       code: 'AI_GENERATION_FAILED',
-      message: 'Failed to generate subtasks. Please try again.',
+      message: 'Failed to generate subtasks.',
     };
     const provider = createProvider([]);
     provider.stream = vi.fn(async function* () {
@@ -164,7 +164,7 @@ describe('StreamGeneration', () => {
         error: {
               status: 504,
           code: 'AI_GENERATION_TIMEOUT',
-          message: 'AI generation timed out. Please try again.',
+          message: 'AI generation timed out.',
         },
       },
     ]);
@@ -197,7 +197,7 @@ describe('StreamGeneration', () => {
         error: {
               status: 503,
           code: 'AI_GENERATION_SERVER_SHUTDOWN',
-          message: 'AI generation was interrupted. Please try again.',
+          message: 'AI generation was interrupted.',
         },
       },
     ]);
@@ -237,7 +237,7 @@ describe('StreamGeneration', () => {
         error: {
               status: 504,
           code: 'AI_GENERATION_TIMEOUT',
-          message: 'AI generation timed out. Please try again.',
+          message: 'AI generation timed out.',
         },
       },
     ]);
@@ -254,7 +254,7 @@ describe('StreamGeneration', () => {
     const error = {
       status: 422,
       code: 'AI_INVALID_RESPONSE_FORMAT',
-      message: 'Received an invalid response. Please try again.',
+      message: 'Received an invalid response.',
     };
     const resource = new StreamGeneration({
       generationLog,
@@ -324,7 +324,7 @@ describe('StreamGeneration', () => {
         error: {
               status: 502,
           code: 'AI_GENERATION_FAILED',
-          message: 'Failed to generate subtasks. Please try again.',
+          message: 'Failed to generate subtasks.',
         },
       },
     ]);

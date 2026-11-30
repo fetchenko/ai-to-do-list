@@ -30,7 +30,7 @@ export class ToolCallAccumulator {
     }
 
     if (delta.index < this.current.index) {
-      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
+      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
     }
 
     if (delta.index !== this.current.index) {

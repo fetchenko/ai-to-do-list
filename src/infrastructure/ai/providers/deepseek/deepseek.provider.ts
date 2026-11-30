@@ -48,7 +48,7 @@ export default class DeepSeekProvider implements AIProvider {
     const result = deepSeekResponseSchema.safeParse(parsedResponse);
 
     if (!result.success) {
-      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
+      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
     }
 
     return normalizeDeepseekResponse(result.data);
@@ -84,7 +84,7 @@ export default class DeepSeekProvider implements AIProvider {
     });
 
     if (!response.ok) {
-      throw new AppError(ErrorCode.AI_UNAVAILABLE, 'AI service is currently unavailable. Please try again later.');
+      throw new AppError(ErrorCode.AI_UNAVAILABLE, 'AI service is currently unavailable.');
     }
 
     if (!response.body) {

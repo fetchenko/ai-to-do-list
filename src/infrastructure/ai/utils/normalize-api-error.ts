@@ -3,13 +3,13 @@ import { ErrorCode } from '@/server/errors/code';
 import { isAbortError } from '@/server/errors/utils/is-abort-error';
 import { ApiError } from '@/shared/errors/api-error.schema';
 
-const DEFAULT_AI_ERROR_MESSAGE = 'Failed to generate subtasks. Please try again.';
+const DEFAULT_AI_ERROR_MESSAGE = 'Failed to generate subtasks.';
 
 export function normalizeApiError(err: unknown): ApiError {
   if (isAbortError(err)) {
     return {
       code: ErrorCode.AI_GENERATION_TIMEOUT,
-      message: 'AI generation timed out. Please try again.',
+      message: 'AI generation timed out.',
     };
   }
 

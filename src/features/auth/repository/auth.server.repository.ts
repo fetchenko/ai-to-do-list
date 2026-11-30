@@ -2,7 +2,7 @@ import { JwtPayload } from '@supabase/supabase-js';
 import 'server-only';
 
 import { createClient as createServerClient } from '@/infrastructure/supabase/server';
-import { AuthorizationError } from '@/shared/errors/app-error';
+import { AuthorizationError } from '@/server/errors/app-error';
 
 export async function getCurrentUser() {
   const supabase = await createServerClient();

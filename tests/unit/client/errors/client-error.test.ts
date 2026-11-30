@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ClientError } from '@/shared/errors/client-error';
+import { ClientError } from '@/client/errors/client-error';
 
 describe('ClientError', () => {
   it('preserves the original code, message, and metadata', () => {

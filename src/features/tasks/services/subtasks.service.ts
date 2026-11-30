@@ -1,6 +1,8 @@
 import { generateKeyBetween } from 'fractional-indexing';
 
 import { API_ROUTES } from '@/app/config/api-routes';
+import { ClientError } from '@/client/errors/client-error';
+import { parseApiError } from '@/client/errors/parse-api-error';
 import { toClientError } from '@/client/errors/to-client-error';
 import { mapTaskInsertToDb } from '@/features/tasks/mappers/map-task-to-db';
 import { getLastPosition } from '@/features/tasks/repository/tasks.repository';
@@ -13,9 +15,7 @@ import {
 } from '@/features/tasks/types/tasks.types';
 import { parseSupabaseError } from '@/infrastructure/supabase';
 import { createClient } from '@/infrastructure/supabase/client';
-import { ClientError } from '@/shared/errors/client-error';
-import { ErrorCode } from '@/shared/errors/code';
-import { parseApiError } from '@/shared/errors/utils/parse-api-error';
+import { ErrorCode } from '@/server/errors/code';
 import { readJsonStream } from '@/shared/streams/read-json-stream';
 
 export async function* streamSubtasks(

@@ -1,4 +1,4 @@
-import { AI_GENERATION_CANCEL_CODES } from '@/shared/errors/code';
+import { AI_GENERATION_CANCEL_CODES } from '@/server/errors/code';
 
 export type AiGenerationCancelReason = keyof typeof AI_GENERATION_CANCEL_CODES;
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { AppError } from '@/shared/errors/app-error';
-import { ClientError } from '@/shared/errors/client-error';
-import { ErrorCode } from '@/shared/errors/code';
+import { ClientError } from '@/client/errors/client-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
 
 describe('getFriendlyErrorMessage', () => {
@@ -16,7 +16,10 @@ describe('getFriendlyErrorMessage', () => {
   });
 
   it('returns the original message for a ClientError with an unknown code', () => {
-    const error = new ClientError('23505', 'Duplicate key value violates unique constraint');
+    const error = new ClientError(
+      '23505',
+      'Duplicate key value violates unique constraint'
+    );
 
     expect(getFriendlyErrorMessage(error)).toBe(
       'Duplicate key value violates unique constraint'

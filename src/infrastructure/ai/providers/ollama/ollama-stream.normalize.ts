@@ -9,7 +9,7 @@ import { AiStreamEvent } from '@/infrastructure/ai/types/ai-stream.types';
 import {
   AiGenerationError,
   AiInvalidResponseFormat,
-} from '@/shared/errors/ai-app-error';
+} from '@/server/errors/ai-app-error';
 import { readJsonStream } from '@/shared/streams/read-json-stream';
 
 function parseOllamaStreamChunk(rawChunk: unknown): OllamaStreamChunk {

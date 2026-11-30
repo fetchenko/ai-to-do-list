@@ -1,5 +1,5 @@
-import { ErrorCode } from '@/shared/errors/code';
-import { ErrorHttpStatus } from '@/shared/errors/http-status-map';
+import { ErrorCode } from '@/server/errors/code';
+import { ErrorHttpStatus } from '@/server/errors/http-status-map';
 
 export class AppError extends Error {
   constructor(

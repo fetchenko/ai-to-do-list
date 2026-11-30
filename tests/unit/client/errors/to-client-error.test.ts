@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { toClientError } from '@/client/errors/to-client-error';
 import type { ParsedSupabaseError } from '@/infrastructure/supabase';
-import { ErrorCode } from '@/shared/errors/code';
+import { ErrorCode } from '@/server/errors/code';
 
 describe('toClientError', () => {
   it('preserves database error code, message, and metadata', () => {

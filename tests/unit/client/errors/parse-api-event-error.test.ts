@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { AppError } from '@/shared/errors/app-error';
-import { ErrorCode } from '@/shared/errors/code';
-import { ErrorHttpStatus } from '@/shared/errors/http-status-map';
-import { parseApiEventError } from '@/shared/errors/utils/parse-api-event-error';
+import { parseApiEventError } from '@/client/errors/parse-api-event-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
+import { ErrorHttpStatus } from '@/server/errors/http-status-map';
 
 describe('parseApiEventError', () => {
   it('parses a valid event error and preserves details', () => {

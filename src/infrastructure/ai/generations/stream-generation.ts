@@ -10,7 +10,7 @@ import {
   AiGenerationServerShutdown,
   AiGenerationTimeout,
   AiInvalidResponseFormat,
-} from '@/shared/errors/ai-app-error';
+} from '@/server/errors/ai-app-error';
 import { StreamEvent } from '@/shared/types/stream-event.types';
 
 const encoder = new TextEncoder();

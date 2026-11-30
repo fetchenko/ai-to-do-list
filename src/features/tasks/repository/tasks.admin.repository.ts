@@ -1,8 +1,8 @@
 import 'server-only';
 
 import { supabaseAdmin } from '@/infrastructure/supabase/admin';
-import { DatabaseError } from '@/shared/errors/app-error';
 import { DbTaskForSubtaskGeneration } from '@/infrastructure/supabase/types/database-task.types';
+import { DatabaseError } from '@/server/errors/app-error';
 
 export async function getTaskForUser(
   taskId: string,

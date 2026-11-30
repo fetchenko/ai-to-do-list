@@ -3,9 +3,9 @@ import {
   AiInvalidResponseFormat,
   AiRateLimitsError,
   AiUnavailableError,
-} from '@/shared/errors/ai-app-error';
-import { ErrorCode } from '@/shared/errors/code';
-import { ErrorHttpStatus } from '@/shared/errors/http-status-map';
+} from '@/server/errors/ai-app-error';
+import { ErrorCode } from '@/server/errors/code';
+import { ErrorHttpStatus } from '@/server/errors/http-status-map';
 
 export async function parseResponseJson(response: Response): Promise<unknown> {
   if (!response.ok) {

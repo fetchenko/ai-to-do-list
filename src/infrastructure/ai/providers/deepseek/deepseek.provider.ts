@@ -9,12 +9,12 @@ import {
   NormilizedAiResponse,
 } from '@/infrastructure/ai/types/ai.types';
 import { parseResponseJson } from '@/infrastructure/ai/utils/parse-response-json';
-import { aiEnv } from '@/shared/env/ai-env';
 import {
   AiEmptyResponseError,
   AiInvalidResponseFormat,
   AiUnavailableError,
-} from '@/shared/errors/ai-app-error';
+} from '@/server/errors/ai-app-error';
+import { aiEnv } from '@/shared/env/ai-env';
 
 const DEFAULT_DEEPSEEK_QUOTA_LIMIT = 20;
 const DEEPSEEK_MODEL = 'deepseek-v4-flash';

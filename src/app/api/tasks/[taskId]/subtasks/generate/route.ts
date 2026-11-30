@@ -3,14 +3,14 @@ import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/features/auth/repository/auth.server.repository';
 import { getTaskForUser } from '@/features/tasks/repository/tasks.admin.repository';
 import {
+  type RequestGenSubtasks,
   checkAiQuotaLimit,
   generateSubtasksForTask,
   getAIProvider,
   normalizeApiError,
   parseAiParams,
-  type RequestGenSubtasks,
 } from '@/infrastructure/ai';
-import { getHttpStatusCode } from '@/shared/errors/utils/get-http-status-code';
+import { getHttpStatusCode } from '@/server/errors/utils/get-http-status-code';
 
 const AI_TIMEOUT_MS = 60_000;
 

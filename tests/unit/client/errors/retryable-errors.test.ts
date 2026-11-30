@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { AiGenerationTimeout } from '@/shared/errors/ai-app-error';
-import { ValidationRequestError } from '@/shared/errors/app-error';
-import { isRetryableError } from '@/shared/errors/utils/retryable-errors';
+import { isRetryableError } from '@/client/errors/retryable-errors';
+import { AiGenerationTimeout } from '@/server/errors/ai-app-error';
+import { ValidationRequestError } from '@/server/errors/app-error';
 
 describe('retryable error mapping', () => {
   it('marks AI timeout errors as retryable', () => {

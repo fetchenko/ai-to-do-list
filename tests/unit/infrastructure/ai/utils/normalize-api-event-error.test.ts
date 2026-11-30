@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { normalizeApiEventError } from '@/infrastructure/ai/utils/normalize-api-event-error';
-import { AppError } from '@/shared/errors/app-error';
-import { ErrorCode } from '@/shared/errors/code';
-import { ErrorHttpStatus } from '@/shared/errors/http-status-map';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
+import { ErrorHttpStatus } from '@/server/errors/http-status-map';
 
 describe('normalizeApiEventError', () => {
   it('normalizes an AppError and derives its HTTP status', () => {

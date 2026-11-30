@@ -1,19 +1,5 @@
-import { AIProvider } from '@/infrastructure/ai/providers/ai-provider';
-import { normalizeOllamaStream } from '@/infrastructure/ai/providers/ollama/ollama-stream.normalize';
-import { normalizeOllamaResponse } from '@/infrastructure/ai/providers/ollama/ollama.normalize';
-import { ollamaChatResponseSchema } from '@/infrastructure/ai/providers/ollama/ollama.schema';
-import { AiTool } from '@/infrastructure/ai/tools/tool-call.types';
-import { AiStreamEvent } from '@/infrastructure/ai/types/ai-stream.types';
-import {
-  AiGenerationOptions,
-  NormilizedAiResponse,
-} from '@/infrastructure/ai/types/ai.types';
-import { parseResponseJson } from '@/infrastructure/ai/utils/parse-response-json';
-import {
-  AiEmptyResponseError,
-  AiInvalidResponseFormat,
-  AiUnavailableError,
-} from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 const OLLAMA_URL = 'http://localhost:11434';
 const OLLAMA_MODEL = 'qwen3:8b';
@@ -43,9 +29,7 @@ export class OllamaProvider implements AIProvider {
     const result = ollamaChatResponseSchema.safeParse(parsedResponse);
 
     if (!result.success) {
-      throw new AiInvalidResponseFormat(
-        `Invalid format of Ollama response: ${result.error}`
-      );
+      throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', `Invalid format of Ollama response: ${result.error}`);
     }
 
     return normalizeOllamaResponse(result.data);
@@ -79,11 +63,11 @@ export class OllamaProvider implements AIProvider {
     if (!response.ok) {
       const body = await response.text();
 
-      throw new AiUnavailableError(body);
+      throw new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', body);
     }
 
     if (!response.body) {
-      throw new AiEmptyResponseError('Ollama response has no body');
+      throw new AppError(ErrorCode.AI_EMPTY_RESPONSE, 'AI response is empty', 'Ollama response has no body');
     }
 
     yield* normalizeOllamaStream(response.body, tools);

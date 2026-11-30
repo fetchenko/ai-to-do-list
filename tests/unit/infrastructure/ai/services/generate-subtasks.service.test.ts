@@ -129,7 +129,7 @@ describe('generateSubtasksForTask', () => {
         signal,
         provider,
       })
-    ).rejects.toThrow('Received an invalid response. Please try again.');
+    ).rejects.toThrow('Received an invalid response.');
 
     expect(mocks.completeAiGenerationLog).not.toHaveBeenCalled();
     expect(mocks.failAiGenerationLog).toHaveBeenCalled();

@@ -24,7 +24,7 @@ describe('normalizeApiEventError', () => {
 
     expect(normalizeApiEventError(error)).toEqual({
       code: ErrorCode.AI_GENERATION_TIMEOUT,
-      message: 'AI generation timed out. Please try again.',
+      message: 'AI generation timed out.',
       status: ErrorHttpStatus[ErrorCode.AI_GENERATION_TIMEOUT],
     });
   });
@@ -32,7 +32,7 @@ describe('normalizeApiEventError', () => {
   it('normalizes an unknown error as a generation failure', () => {
     expect(normalizeApiEventError(new Error('provider failed'))).toEqual({
       code: ErrorCode.AI_GENERATION_FAILED,
-      message: 'Failed to generate subtasks. Please try again.',
+      message: 'Failed to generate subtasks.',
       status: ErrorHttpStatus[ErrorCode.AI_GENERATION_FAILED],
     });
   });

@@ -1,12 +1,5 @@
-import { collect } from '@tests/utils/collect';
-import { describe, expect, it } from 'vitest';
-
-import { normalizeOllamaStream as normalizeOllamaStreamWithTool } from '@/infrastructure/ai/providers/ollama/ollama-stream.normalize';
-import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
-import {
-  AiGenerationError,
-  AiInvalidResponseFormat,
-} from '@/server/errors/ai-app-error';
+import { AppError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 function createStream(chunks: unknown[]): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
@@ -102,7 +95,7 @@ describe('normalizeOllamaStream', () => {
     ]);
 
     await expect(collect(normalizeOllamaStream(stream))).rejects.toEqual(
-      new AiGenerationError('Ollama stream error: model is unavailable')
+      new AppError(ErrorCode.AI_GENERATION_FAILED, 'Failed to generate subtasks by AI', 'Ollama stream error: model is unavailable')
     );
   });
 
@@ -122,7 +115,7 @@ describe('normalizeOllamaStream', () => {
       collect(
         normalizeOllamaStream(createStream([ollamaChunk({ done: 'true' })]))
       )
-    ).rejects.toThrow(AiInvalidResponseFormat);
+    ).rejects.toThrow(AppError);
   });
 
   it('throws when the stream ends without a completion chunk', async () => {
@@ -131,7 +124,7 @@ describe('normalizeOllamaStream', () => {
     ]);
 
     await expect(collect(normalizeOllamaStream(stream))).rejects.toEqual(
-      new AiInvalidResponseFormat('Ollama stream ended unexpectedly')
+      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'Ollama stream ended unexpectedly')
     );
   });
 });

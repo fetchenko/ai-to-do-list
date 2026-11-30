@@ -15,7 +15,7 @@ export function parseToolCall(
   );
 
   if (!tool) {
-    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
   }
 
   let argumentsObject: unknown;
@@ -23,7 +23,7 @@ export function parseToolCall(
   try {
     argumentsObject = JSON.parse(toolCall.arguments);
   } catch {
-    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
+    throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
   }
 
   return {

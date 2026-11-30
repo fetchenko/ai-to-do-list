@@ -79,7 +79,7 @@ export class StreamGeneration {
             const result = this.options.toolsEventSchema.safeParse(event.data);
 
             if (!result.success) {
-              throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.');
+              throw new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.');
             }
 
             controller.enqueue(encodeEvent({ ...event, data: result.data }));
@@ -108,7 +108,7 @@ export class StreamGeneration {
       }
 
       const error = normalizeApiEventError(
-        new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.')
+        new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.')
       );
 
       await this.options.generationLog?.fail({
@@ -149,7 +149,7 @@ export class StreamGeneration {
         controller.enqueue(
           encodeEvent({
             type: 'cancelled',
-            error: normalizeApiEventError(new AppError(ErrorCode.AI_GENERATION_TIMEOUT, 'AI generation timed out. Please try again.')),
+            error: normalizeApiEventError(new AppError(ErrorCode.AI_GENERATION_TIMEOUT, 'AI generation timed out.')),
           })
         );
         controller.close();
@@ -159,7 +159,7 @@ export class StreamGeneration {
         controller.enqueue(
           encodeEvent({
             type: 'cancelled',
-            error: normalizeApiEventError(new AppError(ErrorCode.AI_GENERATION_SERVER_SHUTDOWN, 'AI generation was interrupted. Please try again.')),
+            error: normalizeApiEventError(new AppError(ErrorCode.AI_GENERATION_SERVER_SHUTDOWN, 'AI generation was interrupted.')),
           })
         );
         controller.close();

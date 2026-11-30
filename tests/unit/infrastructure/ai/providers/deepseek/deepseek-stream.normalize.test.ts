@@ -268,7 +268,7 @@ describe('normalizeDeepSeekStream', () => {
     ]);
 
     await expect(collect(normalizeDeepSeekStream(stream))).rejects.toEqual(
-      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'DeepSeek stopped the response because of reason: length')
+      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.')
     );
   });
 
@@ -278,7 +278,7 @@ describe('normalizeDeepSeekStream', () => {
     ]);
 
     await expect(collect(normalizeDeepSeekStream(stream))).rejects.toEqual(
-      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'DeepSeek stopped the response because of reason: content_filter')
+      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.')
     );
   });
 
@@ -291,7 +291,7 @@ describe('normalizeDeepSeekStream', () => {
     ]);
 
     await expect(collect(normalizeDeepSeekStream(stream))).rejects.toEqual(
-      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'DeepSeek stopped the response because of reason: insufficient_system_resource')
+      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.')
     );
   });
 
@@ -301,7 +301,7 @@ describe('normalizeDeepSeekStream', () => {
     ]);
 
     await expect(collect(normalizeDeepSeekStream(stream))).rejects.toEqual(
-      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Invalid AI response format', 'DeepSeek stream ended unexpectedly')
+      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.')
     );
   });
 });

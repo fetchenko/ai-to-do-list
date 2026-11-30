@@ -100,7 +100,7 @@ describe('normalizeOllamaStream', () => {
     ]);
 
     await expect(collect(normalizeOllamaStream(stream))).rejects.toEqual(
-      new AppError(ErrorCode.AI_GENERATION_FAILED, 'Failed to generate subtasks. Please try again.')
+      new AppError(ErrorCode.AI_GENERATION_FAILED, 'Failed to generate subtasks.')
     );
   });
 
@@ -129,7 +129,7 @@ describe('normalizeOllamaStream', () => {
     ]);
 
     await expect(collect(normalizeOllamaStream(stream))).rejects.toEqual(
-      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response. Please try again.')
+      new AppError(ErrorCode.AI_INVALID_RESPONSE_FORMAT, 'Received an invalid response.')
     );
   });
 });

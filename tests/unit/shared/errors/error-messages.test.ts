@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { ClientError } from '@/client/errors/client-error';
+import { ClientErrorCode } from '@/client/errors/code';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
@@ -8,7 +9,7 @@ import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
 describe('getFriendlyErrorMessage', () => {
   it('returns the original message for a ClientError with a known code', () => {
     const error = new ClientError(
-      ErrorCode.AI_RATE_LIMIT,
+      '23505',
       'Rate limited by Supabase'
     );
 

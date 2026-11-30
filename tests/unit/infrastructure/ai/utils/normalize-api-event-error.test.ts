@@ -6,10 +6,10 @@ import { ErrorCode } from '@/server/errors/code';
 import { ErrorHttpStatus } from '@/server/errors/http-status-map';
 
 describe('normalizeApiEventError', () => {
-  it('normalizes an AppError and derives its HTTP status', () => {
+  it('normalizes an AppError and derives its HTTP status from the code', () => {
     expect(
       normalizeApiEventError(
-        new AppError(ErrorCode.AI_UNAVAILABLE, 503, 'Provider unavailable', {
+        new AppError(ErrorCode.AI_UNAVAILABLE, 'Provider unavailable', {
           provider: 'deepseek',
         })
       )
@@ -36,18 +36,6 @@ describe('normalizeApiEventError', () => {
       code: ErrorCode.AI_GENERATION_FAILED,
       message: 'AI generation failed',
       status: ErrorHttpStatus[ErrorCode.AI_GENERATION_FAILED],
-    });
-  });
-
-  it('does not trust an AppError HTTP status when creating an API event', () => {
-    expect(
-      normalizeApiEventError(
-        new AppError(ErrorCode.AI_REQUEST_LIMIT, 500, 'Too many requests')
-      )
-    ).toEqual({
-      code: ErrorCode.AI_REQUEST_LIMIT,
-      message: 'Too many requests',
-      status: ErrorHttpStatus[ErrorCode.AI_REQUEST_LIMIT],
     });
   });
 });

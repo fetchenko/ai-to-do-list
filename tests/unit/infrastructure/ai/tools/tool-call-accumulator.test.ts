@@ -1,3 +1,6 @@
+import { describe, expect, it } from 'vitest';
+
+import { ToolCallAccumulator } from '@/infrastructure/ai/tools/tool-call-accumulator';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 

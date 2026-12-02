@@ -11,7 +11,6 @@ import {
   AiGeneratedTask,
   TaskInsert,
 } from '@/features/tasks/types/tasks.types';
-import { parseSupabaseError } from '@/infrastructure/supabase';
 import { createClient } from '@/infrastructure/supabase/client';
 import { readJsonStream } from '@/shared/streams/read-json-stream';
 
@@ -92,8 +91,7 @@ export async function saveSubtasks(
 
   const { data, error } = await supabase.from('tasks').insert(rows);
   if (error) {
-    const parsedError = parseSupabaseError(error);
-    throw new Error(parsedError?.message ?? 'Something went wrong.');
+    throw new Error("We couldn't save the subtasks.");
   }
 
   return data;

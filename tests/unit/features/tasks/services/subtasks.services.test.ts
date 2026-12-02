@@ -1,8 +1,6 @@
 import { collect } from '@tests/utils/collect';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ClientError } from '@/client/errors/client-error';
-import { ClientErrorCode } from '@/client/errors/code';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 
 describe('streamSubtasks', () => {
@@ -51,7 +49,7 @@ describe('streamSubtasks', () => {
     );
   });
 
-  it('throws a ClientError when the API responds with an error', async () => {
+  it('throws a native Error when the API responds with an error', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue(
@@ -70,21 +68,18 @@ describe('streamSubtasks', () => {
     );
 
     await expect(collect(streamSubtasks('task-1'))).rejects.toEqual(
-      new ClientError('AI_UNAVAILABLE', 'AI unavailable')
+      new Error('AI unavailable')
     );
   });
 
-  it('throws a user-friendly ClientError when the response body is missing', async () => {
+  it('throws a native Error when the response body is missing', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue(new Response(null, { status: 200 }))
     );
 
     await expect(collect(streamSubtasks('task-1'))).rejects.toEqual(
-      new ClientError(
-        ClientErrorCode.EMPTY_RESPONSE,
-        "We couldn't receive the generated subtasks."
-      )
+      new Error("We couldn't receive the generated subtasks.")
     );
   });
 });

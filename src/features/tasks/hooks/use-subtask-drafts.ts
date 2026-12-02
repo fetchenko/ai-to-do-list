@@ -3,8 +3,6 @@ import { useCallback, useEffect, useRef } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
-import { ClientError } from '@/client/errors/client-error';
-import { ClientErrorCode } from '@/client/errors/code';
 import { parseApiEventError } from '@/client/errors/parse-api-event-error';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 import { AiGeneratedTask } from '@/features/tasks/types/tasks.types';
@@ -20,10 +18,7 @@ export function useSubtaskDrafts(
   const { error, isPending, mutate, reset } = useMutation({
     mutationFn: async (signal: AbortSignal) => {
       if (!taskId) {
-        throw new ClientError(
-          ClientErrorCode.INVALID_INPUT,
-          'Select a task before generating subtasks.'
-        );
+        throw new Error('Select a task before generating subtasks.');
       }
 
       for await (const chunk of streamSubtasks(taskId, signal)) {
@@ -43,8 +38,7 @@ export function useSubtaskDrafts(
     onError: (error: Error) => {
       if (isAbortError(error)) return;
 
-      const message = getFriendlyErrorMessage(error);
-      toast.info(message);
+      toast.info(getFriendlyErrorMessage(error));
     },
   });
 
@@ -67,21 +61,12 @@ export function useSubtaskDrafts(
     mutate(controller.signal);
   }, [cancel, mutate, reset]);
 
-  const retry = useCallback(() => {
-    cancel();
-
-    const controller = new AbortController();
-    abortControllerRef.current = controller;
-    mutate(controller.signal);
-  }, [cancel, mutate]);
-
   useEffect(() => cancel, [cancel]);
 
   return {
     error,
     isGenerating: isPending,
     generate,
-    retry,
     cancel,
     discard,
   };

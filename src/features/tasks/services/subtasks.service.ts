@@ -1,10 +1,7 @@
 import { generateKeyBetween } from 'fractional-indexing';
 
 import { API_ROUTES } from '@/app/config/api-routes';
-import { ClientError } from '@/client/errors/client-error';
-import { ClientErrorCode } from '@/client/errors/code';
 import { parseApiError } from '@/client/errors/parse-api-error';
-import { toClientError } from '@/client/errors/to-client-error';
 import { mapTaskInsertToDb } from '@/features/tasks/mappers/map-task-to-db';
 import { getLastPosition } from '@/features/tasks/repository/tasks.repository';
 import { taskSchema } from '@/features/tasks/schema/tasks';
@@ -14,7 +11,6 @@ import {
   AiGeneratedTask,
   TaskInsert,
 } from '@/features/tasks/types/tasks.types';
-import { parseSupabaseError } from '@/infrastructure/supabase';
 import { createClient } from '@/infrastructure/supabase/client';
 import { readJsonStream } from '@/shared/streams/read-json-stream';
 
@@ -30,16 +26,11 @@ export async function* streamSubtasks(
 
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    const error = parseApiError(body?.error);
-
-    throw new ClientError(error.code, error.message);
+    throw parseApiError(body?.error);
   }
 
   if (!response.body) {
-    throw new ClientError(
-      ClientErrorCode.EMPTY_RESPONSE,
-      "We couldn't receive the generated subtasks."
-    );
+    throw new Error("We couldn't receive the generated subtasks.");
   }
 
   yield* readJsonStream<SubtaskStreamEvent>(response.body);
@@ -54,24 +45,18 @@ export async function generateSubtasks(
 
   if (!res.ok) {
     const body = await res.json().catch(() => null);
-    const error = parseApiError(body?.error);
-
-    throw new ClientError(error.code, error.message);
+    throw parseApiError(body?.error);
   }
 
   const { data } = await res.json();
   const { data: parsed, success } = subtasksResponseSchema.safeParse(data);
 
   if (!success) {
-    throw new ClientError(
-      ClientErrorCode.INVALID_RESPONSE,
-      "We couldn't read the generated subtasks."
-    );
+    throw new Error("We couldn't read the generated subtasks.");
   }
 
   if (!parsed.subtasks?.length) {
-    throw new ClientError(
-      ClientErrorCode.EMPTY_RESPONSE,
+    throw new Error(
       'No subtasks were found for this task. Try making the task description more specific.'
     );
   }
@@ -93,8 +78,7 @@ export async function saveSubtasks(
   const rows = subtasks.map(({ id, ...subtask }) => {
     const result = taskSchema.safeParse(subtask);
     if (!result.success) {
-      throw new ClientError(
-        ClientErrorCode.INVALID_INPUT,
+      throw new Error(
         "Some generated subtasks contain invalid information and couldn't be saved."
       );
     }
@@ -107,7 +91,7 @@ export async function saveSubtasks(
 
   const { data, error } = await supabase.from('tasks').insert(rows);
   if (error) {
-    throw toClientError(parseSupabaseError(error));
+    throw new Error("We couldn't save the subtasks.");
   }
 
   return data;

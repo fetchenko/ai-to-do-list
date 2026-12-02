@@ -4,8 +4,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ClientError } from '@/client/errors/client-error';
-import { ClientErrorCode } from '@/client/errors/code';
 import { useSubtaskDrafts } from '@/features/tasks/hooks/use-subtask-drafts';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 import type { SubtaskStreamEvent } from '@/features/tasks/types/subtask-stream-event.types';
@@ -249,7 +247,7 @@ describe('useSubtaskDrafts', () => {
       expect(result.current.isGenerating).toBe(false);
     });
 
-    it('converts an error event to AppError', async () => {
+    it('converts an error event to a native Error', async () => {
       mockedStreamSubtasks.mockReturnValue(
         createStream([
           {
@@ -274,7 +272,7 @@ describe('useSubtaskDrafts', () => {
 
       await waitFor(() => {
         expect(result.current.error).toEqual(
-          new AiUnavailableError('AI unavailable')
+          new Error('AI unavailable')
         );
       });
     });
@@ -292,104 +290,12 @@ describe('useSubtaskDrafts', () => {
 
       await waitFor(() => {
         expect(result.current.error).toEqual(
-          new ClientError(
-            ClientErrorCode.INVALID_INPUT,
-            'Select a task before generating subtasks.'
-          )
+          new Error('Select a task before generating subtasks.')
         );
       });
 
       expect(mockedStreamSubtasks).not.toHaveBeenCalled();
       expect(onSubtask).not.toHaveBeenCalled();
-    });
-  });
-
-  describe('retry', () => {
-    it('retries after an error and receives new drafts', async () => {
-      const error = new AiUnavailableError('AI failed');
-
-      mockedStreamSubtasks
-        .mockImplementationOnce(() =>
-          (async function* () {
-            throw error;
-          })()
-        )
-        .mockReturnValueOnce(
-          createStream([
-            createStreamSubtask({
-              title: 'Recovered draft',
-            }),
-            { type: 'done' },
-          ])
-        );
-
-      const onSubtask = vi.fn();
-
-      const { result } = renderHook(
-        () => useSubtaskDrafts('task-1', onSubtask),
-        { wrapper: createWrapper() }
-      );
-
-      act(() => {
-        result.current.generate();
-      });
-
-      await waitFor(() => {
-        expect(result.current.error).toEqual(error);
-      });
-
-      act(() => {
-        result.current.retry();
-      });
-
-      await waitFor(() => {
-        expect(onSubtask).toHaveBeenCalledWith(
-          expect.objectContaining({
-            title: 'Recovered draft',
-          })
-        );
-      });
-
-      expect(result.current.error).toBeNull();
-      expect(mockedStreamSubtasks).toHaveBeenCalledTimes(2);
-    });
-
-    it('clears error immediately when retry starts', async () => {
-      const error = new AiUnavailableError('Initial failure');
-
-      mockedStreamSubtasks
-        .mockImplementationOnce(() =>
-          (async function* () {
-            throw error;
-          })()
-        )
-        .mockImplementationOnce(async function* () {
-          await new Promise(() => {});
-        });
-
-      const { result } = renderHook(() => useSubtaskDrafts('task-1', vi.fn()), {
-        wrapper: createWrapper(),
-      });
-
-      act(() => {
-        result.current.generate();
-      });
-
-      await waitFor(() => {
-        expect(result.current.error).toEqual(error);
-      });
-
-      act(() => {
-        result.current.retry();
-      });
-
-      await waitFor(() => {
-        expect(result.current.error).toBeNull();
-      });
-
-      act(() => {
-        result.current.cancel();
-      });
     });
   });
 

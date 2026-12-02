@@ -1,4 +1,3 @@
-import { ClientError } from '@/client/errors/client-error';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 
@@ -32,18 +31,21 @@ const ERROR_MESSAGES: Record<string, string> = {
     'Network error — check your connection and try again.',
   [ErrorCode.INTERNAL_SERVER_ERROR]:
     'Something went wrong on our end. Please try again.',
-  [ErrorCode.UNKNOWN]: 'Something went wrong. Please try again.',
+  [ErrorCode.UNKNOWN]: 'Something went wrong.',
 };
 
 export function getFriendlyErrorMessage(error: unknown): string {
-  if (error instanceof ClientError) {
-    return error.message;
-  }
   if (error instanceof AppError) {
     return ERROR_MESSAGES[error.code] ?? ERROR_MESSAGES[ErrorCode.UNKNOWN];
   }
+
   if (error instanceof TypeError) {
     return ERROR_MESSAGES[ErrorCode.NETWORK_ERROR];
   }
+
+  if (error instanceof Error && error.message.trim()) {
+    return error.message;
+  }
+
   return ERROR_MESSAGES[ErrorCode.UNKNOWN];
 }

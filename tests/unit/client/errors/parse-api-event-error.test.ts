@@ -1,62 +1,36 @@
 import { describe, expect, it } from 'vitest';
 
 import { parseApiEventError } from '@/client/errors/parse-api-event-error';
-import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 
 describe('parseApiEventError', () => {
-  it('parses a valid event error and preserves details', () => {
-    expect(
-      parseApiEventError({
-        success: false,
-        code: ErrorCode.AI_UNAVAILABLE,
-        status: 503,
-        message: 'AI unavailable',
-        details: { provider: 'deepseek' },
-      })
-    ).toEqual(
-      new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', {
-        provider: 'deepseek',
-      })
-    );
-  });
-
-  it('does not use the event status as part of AppError', () => {
-    expect(
-      parseApiEventError({
-        success: false,
-        code: ErrorCode.AI_UNAVAILABLE,
-        status: 500,
-        message: 'AI unavailable',
-      })
-    ).toEqual(new AppError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable'));
-  });
-
-  it('returns UNKNOWN for invalid event errors', () => {
-    expect(
-      parseApiEventError({
-        success: false,
-        code: 'INVALID_CODE',
-        status: 503,
-        message: 'AI unavailable',
-      })
-    ).toEqual(new AppError(ErrorCode.UNKNOWN, 'Something went wrong.'));
-  });
-
-  it.each([
-    null,
-    undefined,
-    {},
-    { success: false, code: ErrorCode.AI_UNAVAILABLE },
-    {
-      success: false,
+  it('converts a valid stream error payload to a native Error', () => {
+    const error = parseApiEventError({
       code: ErrorCode.AI_UNAVAILABLE,
-      status: '503',
-      message: 'x',
-    },
-  ])('returns UNKNOWN for invalid input: %s', (input) => {
-    expect(parseApiEventError(input)).toEqual(
-      new AppError(ErrorCode.UNKNOWN, 'Something went wrong.')
+      status: 503,
+      message: 'Subtask generation is temporarily unavailable.',
+      details: { provider: 'internal' },
+    });
+
+    expect(error).toBeInstanceOf(Error);
+    expect(error.constructor).toBe(Error);
+    expect(error.message).toBe(
+      'Subtask generation is temporarily unavailable.'
     );
   });
+
+  it('returns a generic Error for an invalid payload', () => {
+    expect(parseApiEventError({ code: 'INVALID_CODE' })).toEqual(
+      new Error('Something went wrong.')
+    );
+  });
+
+  it.each([null, undefined, {}, { code: ErrorCode.AI_UNAVAILABLE }])(
+    'returns a generic Error for invalid input: %s',
+    (input) => {
+      expect(parseApiEventError(input)).toEqual(
+        new Error('Something went wrong.')
+      );
+    }
+  );
 });

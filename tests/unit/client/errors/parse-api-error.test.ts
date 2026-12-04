@@ -4,14 +4,18 @@ import { parseApiError } from '@/client/errors/parse-api-error';
 import { ErrorCode } from '@/server/errors/code';
 
 describe('parseApiError', () => {
-  it('returns the parsed API error payload', () => {
-    const payload = {
+  it('maps API error details to metadata', () => {
+    expect(
+      parseApiError({
+        code: ErrorCode.AI_UNAVAILABLE,
+        message: 'AI unavailable',
+        details: { provider: 'deepseek' },
+      })
+    ).toEqual({
       code: ErrorCode.AI_UNAVAILABLE,
       message: 'AI unavailable',
-      details: { provider: 'deepseek' },
-    };
-
-    expect(parseApiError(payload)).toEqual(payload);
+      metadata: { provider: 'deepseek' },
+    });
   });
 
   it('parses an API error without optional details', () => {
@@ -23,6 +27,7 @@ describe('parseApiError', () => {
     ).toEqual({
       code: ErrorCode.AI_GENERATION_TIMEOUT,
       message: 'AI request timed out',
+      metadata: undefined,
     });
   });
 
@@ -36,6 +41,7 @@ describe('parseApiError', () => {
     ).toEqual({
       code: ErrorCode.AI_UNAVAILABLE,
       message: 'AI unavailable',
+      metadata: undefined,
     });
   });
 

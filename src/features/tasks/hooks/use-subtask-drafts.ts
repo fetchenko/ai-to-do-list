@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 
 import { ClientError } from '@/client/errors/client-error';
 import { ClientErrorCode } from '@/client/errors/code';
-import { parseApiEventError } from '@/client/errors/parse-api-event-error';
+import { parseApiError } from '@/client/errors/parse-api-error';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 import { AiGeneratedTask } from '@/features/tasks/types/tasks.types';
 import { isAbortError } from '@/server/errors/utils/is-abort-error';
@@ -35,7 +35,7 @@ export function useSubtaskDrafts(
             break;
           case 'cancelled':
           case 'error':
-            throw parseApiEventError(chunk.error);
+            throw parseApiError(chunk.error);
         }
       }
     },

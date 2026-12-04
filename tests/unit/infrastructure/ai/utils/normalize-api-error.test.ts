@@ -5,7 +5,7 @@ import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 
 describe('normalizeApiError', () => {
-  it('normalizes an AppError and normalizes an AppError', () => {
+  it('normalizes an AppError', () => {
     expect(
       normalizeApiError(
         new AppError(ErrorCode.AI_UNAVAILABLE, 'Provider unavailable', {

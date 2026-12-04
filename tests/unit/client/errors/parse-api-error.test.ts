@@ -14,7 +14,19 @@ describe('parseApiError', () => {
     expect(parseApiError(payload)).toEqual(payload);
   });
 
-  it('ignores fields not defined by the API error schema', () => {
+  it('parses an API error without optional details', () => {
+    expect(
+      parseApiError({
+        code: ErrorCode.AI_GENERATION_TIMEOUT,
+        message: 'AI request timed out',
+      })
+    ).toEqual({
+      code: ErrorCode.AI_GENERATION_TIMEOUT,
+      message: 'AI request timed out',
+    });
+  });
+
+  it('strips fields not defined by the API error schema', () => {
     expect(
       parseApiError({
         code: ErrorCode.AI_UNAVAILABLE,

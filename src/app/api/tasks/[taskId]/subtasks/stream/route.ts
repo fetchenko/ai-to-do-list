@@ -10,7 +10,6 @@ import {
   parseAiParams,
   streamSubtasksForTask,
 } from '@/infrastructure/ai';
-import { getHttpStatusCode } from '@/server/errors/utils/get-http-status-code';
 
 const AI_STREAM_TIMEOUT_MS = 60_000;
 
@@ -49,8 +48,6 @@ export async function POST(
     });
   } catch (err: unknown) {
     const error = normalizeApiError(err);
-    const status = getHttpStatusCode(error.code);
-
-    return NextResponse.json({ error }, { status });
+    return NextResponse.json({ error }, { status: error.status });
   }
 }

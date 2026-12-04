@@ -9,8 +9,3 @@ export const apiErrorSchema = z.object({
 });
 export type ApiError = z.infer<typeof apiErrorSchema>;
 
-export const apiEventErrorSchema = apiErrorSchema.extend({
-  status: z.number().int().min(400).max(599),
-});
-
-export type ApiEventError = z.infer<typeof apiEventErrorSchema>;

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { ClientErrorCode } from '@/client/errors/code';
-import { toClientError } from '@/client/errors/to-client-error';
+import { toClientErrorFromSupabase } from '@/client/errors/to-client-error-from-supabase';
 import type { ParsedSupabaseError } from '@/infrastructure/supabase';
 
-describe('toClientError', () => {
+describe('toClientErrorFromSupabase', () => {
   it('preserves database error code, message, and metadata', () => {
     const parsedError: ParsedSupabaseError = {
       code: '23505',
@@ -17,7 +17,7 @@ describe('toClientError', () => {
       },
     };
 
-    const result = toClientError(parsedError);
+    const result = toClientErrorFromSupabase(parsedError);
 
     expect(result.name).toBe('ClientError');
     expect(result.code).toBe('23505');
@@ -26,7 +26,7 @@ describe('toClientError', () => {
   });
 
   it('returns a client-specific unknown error when parsing fails', () => {
-    const result = toClientError(null);
+    const result = toClientErrorFromSupabase(null);
 
     expect(result.name).toBe('ClientError');
     expect(result.code).toBe(ClientErrorCode.UNKNOWN);
@@ -44,7 +44,7 @@ describe('toClientError', () => {
       },
     };
 
-    const result = toClientError(parsedError);
+    const result = toClientErrorFromSupabase(parsedError);
 
     expect(result.code).toBeNull();
     expect(result.message).toBe('Authentication request failed');

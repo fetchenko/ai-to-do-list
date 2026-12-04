@@ -4,7 +4,7 @@ import { AiRequestLock } from '@/infrastructure/ai/generations/ai-generation-loc
 import { AiGenerationLog } from '@/infrastructure/ai/generations/ai-generation-log';
 import { AIProvider } from '@/infrastructure/ai/providers/ai-provider';
 import { AiTool } from '@/infrastructure/ai/tools/tool-call.types';
-import { normalizeApiEventError } from '@/infrastructure/ai/utils/normalize-api-event-error';
+import { normalizeApiError } from '@/infrastructure/ai/utils/normalize-api-error';
 import { normalizeCancelReason } from '@/infrastructure/ai/utils/normalize-cancel-reason';
 import {
   AiGenerationServerShutdown,
@@ -112,7 +112,7 @@ export class StreamGeneration {
         }
       }
 
-      const error = normalizeApiEventError(
+      const error = normalizeApiError(
         new AiInvalidResponseFormat('AI stream ended unexpectedly')
       );
 
@@ -154,7 +154,7 @@ export class StreamGeneration {
         controller.enqueue(
           encodeEvent({
             type: 'cancelled',
-            error: normalizeApiEventError(new AiGenerationTimeout()),
+            error: normalizeApiError(new AiGenerationTimeout()),
           })
         );
         controller.close();
@@ -164,7 +164,7 @@ export class StreamGeneration {
         controller.enqueue(
           encodeEvent({
             type: 'cancelled',
-            error: normalizeApiEventError(new AiGenerationServerShutdown()),
+            error: normalizeApiError(new AiGenerationServerShutdown()),
           })
         );
         controller.close();
@@ -189,7 +189,7 @@ export class StreamGeneration {
       return;
     }
 
-    const normalized = normalizeApiEventError(error);
+    const normalized = normalizeApiError(error);
 
     await this.options.generationLog?.fail({
       code: normalized.code,

@@ -2,16 +2,16 @@ import { describe, expect, it } from 'vitest';
 
 import { ClientErrorCode } from '@/client/errors/code';
 import { toClientError } from '@/client/errors/to-client-error';
+import type { ParsedApiError } from '@/client/errors/parse-api-error';
 import type { ParsedSupabaseError } from '@/infrastructure/supabase';
 import { ErrorCode } from '@/server/errors/code';
-import type { ApiError } from '@/shared/errors/api-error.schema';
 
 describe('toClientError', () => {
-  it('maps an API error to a client error and preserves its details', () => {
-    const apiError: ApiError = {
+  it('maps a parsed API error to a client error and preserves its metadata', () => {
+    const apiError: ParsedApiError = {
       code: ErrorCode.AI_UNAVAILABLE,
       message: 'AI unavailable',
-      details: { provider: 'deepseek' },
+      metadata: { provider: 'deepseek' },
     };
 
     const result = toClientError(apiError);
@@ -19,13 +19,14 @@ describe('toClientError', () => {
     expect(result.name).toBe('ClientError');
     expect(result.code).toBe(ErrorCode.AI_UNAVAILABLE);
     expect(result.message).toBe('AI unavailable');
-    expect(result.metadata).toBe(apiError.details);
+    expect(result.metadata).toBe(apiError.metadata);
   });
 
-  it('maps an API error without details', () => {
-    const apiError: ApiError = {
+  it('maps a parsed API error without metadata', () => {
+    const apiError: ParsedApiError = {
       code: ErrorCode.AI_GENERATION_TIMEOUT,
       message: 'AI request timed out',
+      metadata: undefined,
     };
 
     const result = toClientError(apiError);

@@ -1,53 +1,60 @@
 import { describe, expect, it } from 'vitest';
 
+import { ClientError } from '@/client/errors/client-error';
 import { ClientErrorCode } from '@/client/errors/code';
-import { toClientErrorFromSupabase } from '@/client/errors/to-client-error-from-supabase';
-import type { ParsedSupabaseError } from '@/infrastructure/supabase';
+import { toClientError } from '@/client/errors/to-client-error';
+import { ErrorCode } from '@/server/errors/code';
 
-describe('toClientErrorFromSupabase', () => {
-  it('preserves database error code, message, and metadata', () => {
-    const parsedError: ParsedSupabaseError = {
-      code: '23505',
-      message: 'Duplicate key',
-      metadata: {
-        type: 'database',
-        name: 'PostgrestError',
-        details: 'Key (email) already exists',
-        hint: null,
-      },
-    };
-
-    const result = toClientErrorFromSupabase(parsedError);
-
-    expect(result.name).toBe('ClientError');
-    expect(result.code).toBe('23505');
-    expect(result.message).toBe('Duplicate key');
-    expect(result.metadata).toBe(parsedError.metadata);
+describe('toClientError', () => {
+  it('converts a valid API error into a ClientError and preserves details', () => {
+    expect(
+      toClientError({
+        code: ErrorCode.AI_UNAVAILABLE,
+        message: 'AI unavailable',
+        details: { provider: 'deepseek' },
+      })
+    ).toEqual(
+      new ClientError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable', {
+        provider: 'deepseek',
+      })
+    );
   });
 
-  it('returns a client-specific unknown error when parsing fails', () => {
-    const result = toClientErrorFromSupabase(null);
-
-    expect(result.name).toBe('ClientError');
-    expect(result.code).toBe(ClientErrorCode.UNKNOWN);
-    expect(result.message).toBe('Something went wrong.');
-    expect(result.metadata).toBeUndefined();
+  it('ignores a legacy status field in the API error body', () => {
+    expect(
+      toClientError({
+        code: ErrorCode.AI_UNAVAILABLE,
+        status: 500,
+        message: 'AI unavailable',
+      })
+    ).toEqual(new ClientError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable'));
   });
 
-  it('preserves a null auth error code', () => {
-    const parsedError: ParsedSupabaseError = {
-      code: null,
-      message: 'Authentication request failed',
-      metadata: {
-        type: 'auth',
-        name: 'AuthUnknownError',
-      },
-    };
+  it('converts an API error without details', () => {
+    expect(
+      toClientError({
+        code: ErrorCode.AI_GENERATION_TIMEOUT,
+        message: 'AI request timed out',
+      })
+    ).toEqual(
+      new ClientError(ErrorCode.AI_GENERATION_TIMEOUT, 'AI request timed out')
+    );
+  });
 
-    const result = toClientErrorFromSupabase(parsedError);
+  it('returns UNKNOWN for invalid API error codes', () => {
+    expect(
+      toClientError({ code: 'INVALID_CODE', message: 'AI unavailable' })
+    ).toEqual(new ClientError(ClientErrorCode.UNKNOWN, 'Something went wrong.'));
+  });
 
-    expect(result.code).toBeNull();
-    expect(result.message).toBe('Authentication request failed');
-    expect(result.metadata).toBe(parsedError.metadata);
+  it.each([
+    null,
+    undefined,
+    'AI unavailable',
+    { code: ErrorCode.AI_UNAVAILABLE },
+  ])('returns UNKNOWN for invalid input: %s', (input) => {
+    expect(toClientError(input)).toEqual(
+      new ClientError(ClientErrorCode.UNKNOWN, 'Something went wrong.')
+    );
   });
 });

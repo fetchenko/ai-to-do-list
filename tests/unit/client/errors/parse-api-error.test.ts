@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import { ClientError } from '@/client/errors/client-error';
 import { ClientErrorCode } from '@/client/errors/code';
-import { parseApiError } from '@/client/errors/parse-api-error';
+import { toClientError } from '@/client/errors/to-client-error';
 import { ErrorCode } from '@/server/errors/code';
 
-describe('parseApiError', () => {
-  it('parses a valid API error into a ClientError and preserves details', () => {
+describe('toClientError', () => {
+  it('converts a valid API error into a ClientError and preserves details', () => {
     expect(
-      parseApiError({
+      toClientError({
         code: ErrorCode.AI_UNAVAILABLE,
         message: 'AI unavailable',
         details: { provider: 'deepseek' },
@@ -22,7 +22,7 @@ describe('parseApiError', () => {
 
   it('ignores a legacy status field in the API error body', () => {
     expect(
-      parseApiError({
+      toClientError({
         code: ErrorCode.AI_UNAVAILABLE,
         status: 500,
         message: 'AI unavailable',
@@ -30,9 +30,9 @@ describe('parseApiError', () => {
     ).toEqual(new ClientError(ErrorCode.AI_UNAVAILABLE, 'AI unavailable'));
   });
 
-  it('parses an API error without details', () => {
+  it('converts an API error without details', () => {
     expect(
-      parseApiError({
+      toClientError({
         code: ErrorCode.AI_GENERATION_TIMEOUT,
         message: 'AI request timed out',
       })
@@ -43,7 +43,7 @@ describe('parseApiError', () => {
 
   it('returns UNKNOWN for invalid API error codes', () => {
     expect(
-      parseApiError({ code: 'INVALID_CODE', message: 'AI unavailable' })
+      toClientError({ code: 'INVALID_CODE', message: 'AI unavailable' })
     ).toEqual(new ClientError(ClientErrorCode.UNKNOWN, 'Something went wrong.'));
   });
 
@@ -53,7 +53,7 @@ describe('parseApiError', () => {
     'AI unavailable',
     { code: ErrorCode.AI_UNAVAILABLE },
   ])('returns UNKNOWN for invalid input: %s', (input) => {
-    expect(parseApiError(input)).toEqual(
+    expect(toClientError(input)).toEqual(
       new ClientError(ClientErrorCode.UNKNOWN, 'Something went wrong.')
     );
   });

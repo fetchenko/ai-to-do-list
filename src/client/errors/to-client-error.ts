@@ -1,16 +1,15 @@
 import { ClientError } from '@/client/errors/client-error';
 import { ClientErrorCode } from '@/client/errors/code';
-import type { ParsedSupabaseError } from '@/infrastructure/supabase';
+import { apiErrorSchema } from '@/shared/errors/api-error.schema';
 
-/**
- * Converts a parsed Supabase error into a client-facing error.
- * Preserves the original Supabase code, message, and metadata when parsing
- * succeeds; otherwise returns a generic unknown client error.
- */
-export function toClientError(error: ParsedSupabaseError | null): ClientError {
-  if (!error) {
+export function toClientError(error: unknown): ClientError {
+  const result = apiErrorSchema.safeParse(error);
+
+  if (!result.success) {
     return new ClientError(ClientErrorCode.UNKNOWN, 'Something went wrong.');
   }
 
-  return new ClientError(error.code, error.message, error.metadata);
+  const { code, message, details } = result.data;
+
+  return new ClientError(code, message, details);
 }

@@ -82,7 +82,6 @@ describe('StreamGeneration', () => {
     const generationLog = createGenerationLog();
     const generationLock = createGenerationLock();
     const error = {
-      status: 502,
       code: 'AI_GENERATION_FAILED',
       message: 'AI generation failed',
     };
@@ -162,7 +161,6 @@ describe('StreamGeneration', () => {
       {
         type: 'cancelled',
         error: {
-              status: 504,
           code: 'AI_GENERATION_TIMEOUT',
           message: 'AI generation timed out',
         },
@@ -195,7 +193,6 @@ describe('StreamGeneration', () => {
       {
         type: 'cancelled',
         error: {
-              status: 503,
           code: 'AI_GENERATION_SERVER_SHUTDOWN',
           message: 'AI generation was interrupted by server shutdown',
         },
@@ -235,7 +232,6 @@ describe('StreamGeneration', () => {
       {
         type: 'cancelled',
         error: {
-              status: 504,
           code: 'AI_GENERATION_TIMEOUT',
           message: 'AI generation timed out',
         },
@@ -252,7 +248,6 @@ describe('StreamGeneration', () => {
     const generationLog = createGenerationLog();
     const generationLock = createGenerationLock();
     const error = {
-      status: 422,
       code: 'AI_INVALID_RESPONSE_FORMAT',
       message: 'Invalid AI response format',
     };
@@ -322,7 +317,6 @@ describe('StreamGeneration', () => {
       {
         type: 'error',
         error: {
-              status: 502,
           code: 'AI_GENERATION_FAILED',
           message: 'AI generation failed',
         },

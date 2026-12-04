@@ -17,6 +17,10 @@ export function toClientError(error: ParsedClientError): ClientError {
   return new ClientError(
     error.code,
     error.message,
-    'details' in error ? error.details : error.metadata
+    'details' in error
+      ? error.details
+      : 'metadata' in error
+        ? error.metadata
+        : undefined
   );
 }

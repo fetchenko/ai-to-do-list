@@ -22,6 +22,20 @@ describe('toClientError', () => {
     expect(result.metadata).toBe(apiError.details);
   });
 
+  it('maps an API error without details', () => {
+    const apiError: ApiError = {
+      code: ErrorCode.AI_GENERATION_TIMEOUT,
+      message: 'AI request timed out',
+    };
+
+    const result = toClientError(apiError);
+
+    expect(result.name).toBe('ClientError');
+    expect(result.code).toBe(ErrorCode.AI_GENERATION_TIMEOUT);
+    expect(result.message).toBe('AI request timed out');
+    expect(result.metadata).toBeUndefined();
+  });
+
   it('preserves database error code, message, and metadata', () => {
     const parsedError: ParsedSupabaseError = {
       code: '23505',

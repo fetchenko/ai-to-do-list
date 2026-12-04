@@ -3,8 +3,8 @@ import { generateKeyBetween } from 'fractional-indexing';
 import { API_ROUTES } from '@/app/config/api-routes';
 import { ClientError } from '@/client/errors/client-error';
 import { ClientErrorCode } from '@/client/errors/code';
-import { parseApiError } from '@/client/errors/parse-api-error';
 import { toClientError } from '@/client/errors/to-client-error';
+import { toClientErrorFromSupabase } from '@/client/errors/to-client-error-from-supabase';
 import { mapTaskInsertToDb } from '@/features/tasks/mappers/map-task-to-db';
 import { getLastPosition } from '@/features/tasks/repository/tasks.repository';
 import { taskSchema } from '@/features/tasks/schema/tasks';
@@ -30,7 +30,7 @@ export async function* streamSubtasks(
 
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    throw parseApiError(body?.error);
+    throw toClientError(body?.error);
   }
 
   if (!response.body) {
@@ -52,7 +52,7 @@ export async function generateSubtasks(
 
   if (!res.ok) {
     const body = await res.json().catch(() => null);
-    throw parseApiError(body?.error);
+    throw toClientError(body?.error);
   }
 
   const { data } = await res.json();
@@ -103,7 +103,7 @@ export async function saveSubtasks(
 
   const { data, error } = await supabase.from('tasks').insert(rows);
   if (error) {
-    throw toClientError(parseSupabaseError(error));
+    throw toClientErrorFromSupabase(parseSupabaseError(error));
   }
 
   return data;

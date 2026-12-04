@@ -1,17 +1,27 @@
 import { describe, expect, it } from 'vitest';
 
+import { ClientError } from '@/client/errors/client-error';
+import { ClientErrorCode } from '@/client/errors/code';
 import { isRetryableError } from '@/client/errors/retryable-errors';
-import { AiGenerationTimeout } from '@/server/errors/ai-app-error';
-import { ValidationRequestError } from '@/server/errors/app-error';
+import { ErrorCode } from '@/server/errors/code';
 
 describe('retryable error mapping', () => {
-  it('marks AI timeout errors as retryable', () => {
+  it('marks AI timeout client errors as retryable', () => {
     expect(
-      isRetryableError(new AiGenerationTimeout('AI generation timed out'))
+      isRetryableError(
+        new ClientError(ErrorCode.AI_GENERATION_TIMEOUT, 'AI generation timed out')
+      )
     ).toBe(true);
   });
 
-  it('marks validation errors as non-retryable', () => {
-    expect(isRetryableError(new ValidationRequestError({}))).toBe(false);
+  it('marks non-retryable client errors as non-retryable', () => {
+    expect(
+      isRetryableError(new ClientError(ErrorCode.INVALID_REQUEST, 'Invalid request'))
+    ).toBe(false);
+  });
+
+  it('does not treat unrelated errors as retryable', () => {
+    expect(isRetryableError(new Error('AI generation timed out'))).toBe(false);
+    expect(isRetryableError(new ClientError(ClientErrorCode.UNKNOWN, 'Unknown'))).toBe(false);
   });
 });

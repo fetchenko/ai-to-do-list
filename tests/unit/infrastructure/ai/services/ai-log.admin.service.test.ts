@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  cancelAiGenerationLog,
+import { ClientError } from '@/client/errors/client-error';
+import { cancelAiGenerationLog,
   completeAiGenerationLog,
   createAiGenerationLog,
   failAiGenerationLog,
@@ -20,6 +20,30 @@ vi.mock('@/infrastructure/supabase/admin', () => ({
 vi.mock('@/infrastructure/ai/utils/map-ai-generation-usage', () => ({
   mapAiGenerationMetadataToUpdate: mocks.mapAiGenerationMetadataToUpdate,
 }));
+
+function createSupabaseError(message: string) {
+  return {
+    code: 'XX000',
+    message,
+    details: null,
+    hint: null,
+  };
+}
+
+function expectClientError(
+  promise: Promise<unknown>,
+  message: string
+) {
+  return expect(promise).rejects.toMatchObject({
+    name: 'ClientError',
+    code: 'XX000',
+    message,
+    metadata: expect.objectContaining({
+      type: 'database',
+      name: 'PostgrestError',
+    }),
+  });
+}
 
 function setupUpdate(error: unknown = null) {
   const query = {
@@ -84,16 +108,17 @@ describe('ai-log.admin.service', () => {
   });
 
   it('throws when generation log creation fails', async () => {
-    const error = new Error('insert failed');
+    const error = createSupabaseError('insert failed');
     setupInsert(null, error);
 
-    await expect(
+    await expectClientError(
       createAiGenerationLog({
         userId: 'user-1',
         taskId: 'task-1',
         feature: 'generate-subtasks',
-      })
-    ).rejects.toBe(error);
+      }),
+      'insert failed'
+    );
   });
 
   it('persists completion metadata including the response', async () => {
@@ -115,7 +140,7 @@ describe('ai-log.admin.service', () => {
   });
 
   it('throws when completion persistence fails', async () => {
-    const error = new Error('update failed');
+    const error = createSupabaseError('update failed');
     setupUpdate(error);
 
     await expect(
@@ -141,7 +166,7 @@ describe('ai-log.admin.service', () => {
   });
 
   it('throws when failure persistence fails', async () => {
-    const error = new Error('update failed');
+    const error = createSupabaseError('update failed');
     setupUpdate(error);
 
     await expect(
@@ -170,7 +195,7 @@ describe('ai-log.admin.service', () => {
   });
 
   it('throws when cancellation persistence fails', async () => {
-    const error = new Error('update failed');
+    const error = createSupabaseError('update failed');
     setupUpdate(error);
 
     await expect(

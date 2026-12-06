@@ -3,16 +3,16 @@ import { describe, expect, it } from 'vitest';
 import { ClientError } from '@/client/errors/client-error';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
-import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
+import { getErrorMessage } from '@/shared/errors/error-messages';
 
-describe('getFriendlyErrorMessage', () => {
+describe('getErrorMessage', () => {
   it('returns the original message for a ClientError with a database code', () => {
     const error = new ClientError(
       '23505',
       'Rate limited by Supabase'
     );
 
-    expect(getFriendlyErrorMessage(error)).toBe('Rate limited by Supabase');
+    expect(getErrorMessage(error)).toBe('Rate limited by Supabase');
   });
 
   it('returns the original message for a ClientError with an unknown code', () => {
@@ -21,7 +21,7 @@ describe('getFriendlyErrorMessage', () => {
       'Duplicate key value violates unique constraint'
     );
 
-    expect(getFriendlyErrorMessage(error)).toBe(
+    expect(getErrorMessage(error)).toBe(
       'Duplicate key value violates unique constraint'
     );
   });
@@ -32,7 +32,7 @@ describe('getFriendlyErrorMessage', () => {
       'Internal rate-limit message'
     );
 
-    expect(getFriendlyErrorMessage(error)).toBe(
+    expect(getErrorMessage(error)).toBe(
       'Lots of generations happening right now — try again in a moment.'
     );
   });
@@ -43,13 +43,13 @@ describe('getFriendlyErrorMessage', () => {
       'Internal error'
     );
 
-    expect(getFriendlyErrorMessage(error)).toBe(
+    expect(getErrorMessage(error)).toBe(
       'Something went wrong. Please try again.'
     );
   });
 
   it('returns the network message for a TypeError', () => {
-    expect(getFriendlyErrorMessage(new TypeError('fetch failed'))).toBe(
+    expect(getErrorMessage(new TypeError('fetch failed'))).toBe(
       'Network error — check your connection and try again.'
     );
   });
@@ -57,7 +57,7 @@ describe('getFriendlyErrorMessage', () => {
   it.each([new Error('Unexpected error'), null, undefined])(
     'returns the generic message for an unknown error',
     (error) => {
-      expect(getFriendlyErrorMessage(error)).toBe(
+      expect(getErrorMessage(error)).toBe(
         'Something went wrong. Please try again.'
       );
     }

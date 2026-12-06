@@ -1,3 +1,5 @@
+import { ClientError } from '@/client/errors/client-error';
+
 import { collect } from '@tests/utils/collect';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

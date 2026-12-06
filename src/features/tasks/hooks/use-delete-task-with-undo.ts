@@ -11,7 +11,7 @@ import {
   removeFromCache,
   restoreToCache,
 } from '@/features/tasks/utils/tasks-cache';
-import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
+import { getErrorMessage } from '@/shared/errors/error-messages';
 
 const TOAST_DURATION_MS = 8000;
 
@@ -38,7 +38,7 @@ export function useDeleteTaskWithUndo() {
       if (context?.previous) {
         queryClient.setQueryData(taskKeys.all, context.previous);
       }
-      toast.error(getFriendlyErrorMessage(error));
+      toast.error(getErrorMessage(error));
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: taskKeys.all });
@@ -61,7 +61,7 @@ export function useDeleteTaskWithUndo() {
       if (context?.previous) {
         queryClient.setQueryData(taskKeys.all, context.previous);
       }
-      toast.error(getFriendlyErrorMessage(error));
+      toast.error(getErrorMessage(error));
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: taskKeys.all });

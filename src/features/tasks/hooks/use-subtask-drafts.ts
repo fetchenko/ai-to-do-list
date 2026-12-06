@@ -7,7 +7,6 @@ import { parseApiEventError } from '@/client/errors/parse-api-event-error';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 import { AiGeneratedTask } from '@/features/tasks/types/tasks.types';
 import { isAbortError } from '@/server/errors/utils/is-abort-error';
-import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
 
 export function useSubtaskDrafts(
   taskId: string,
@@ -38,7 +37,7 @@ export function useSubtaskDrafts(
     onError: (error: Error) => {
       if (isAbortError(error)) return;
 
-      toast.info(getFriendlyErrorMessage(error));
+      toast.info(error.message);
     },
   });
 

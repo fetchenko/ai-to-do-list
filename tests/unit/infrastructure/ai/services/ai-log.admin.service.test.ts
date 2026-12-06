@@ -51,6 +51,13 @@ function setupInsert(
   return query;
 }
 
+const supabaseError = (message: string) => ({
+  code: 'XX000',
+  message,
+  details: null,
+  hint: null,
+});
+
 describe('ai-log.admin.service', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -83,9 +90,8 @@ describe('ai-log.admin.service', () => {
     );
   });
 
-  it('throws when generation log creation fails', async () => {
-    const error = new Error('insert failed');
-    setupInsert(null, error);
+  it('throws a parsed error when generation log creation fails', async () => {
+    setupInsert(null, supabaseError('insert failed'));
 
     await expect(
       createAiGenerationLog({
@@ -93,7 +99,7 @@ describe('ai-log.admin.service', () => {
         taskId: 'task-1',
         feature: 'generate-subtasks',
       })
-    ).rejects.toBe(error);
+    ).rejects.toThrow('insert failed');
   });
 
   it('persists completion metadata including the response', async () => {
@@ -114,13 +120,12 @@ describe('ai-log.admin.service', () => {
     expect(query.eq).toHaveBeenCalledWith('status', 'pending');
   });
 
-  it('throws when completion persistence fails', async () => {
-    const error = new Error('update failed');
-    setupUpdate(error);
+  it('throws a parsed error when completion persistence fails', async () => {
+    setupUpdate(supabaseError('update failed'));
 
     await expect(
       completeAiGenerationLog({ id: 'generation-1', metadata: {} as never })
-    ).rejects.toBe(error);
+    ).rejects.toThrow('update failed');
   });
 
   it('persists failure code and terminal status', async () => {
@@ -140,16 +145,15 @@ describe('ai-log.admin.service', () => {
     expect(query.eq).toHaveBeenCalledWith('status', 'pending');
   });
 
-  it('throws when failure persistence fails', async () => {
-    const error = new Error('update failed');
-    setupUpdate(error);
+  it('throws a parsed error when failure persistence fails', async () => {
+    setupUpdate(supabaseError('update failed'));
 
     await expect(
       failAiGenerationLog({
         id: 'generation-1',
         errorCode: 'AI_GENERATION_FAILED',
       })
-    ).rejects.toBe(error);
+    ).rejects.toThrow('update failed');
   });
 
   it('persists cancellation code and terminal status', async () => {
@@ -169,15 +173,14 @@ describe('ai-log.admin.service', () => {
     expect(query.eq).toHaveBeenCalledWith('status', 'pending');
   });
 
-  it('throws when cancellation persistence fails', async () => {
-    const error = new Error('update failed');
-    setupUpdate(error);
+  it('throws a parsed error when cancellation persistence fails', async () => {
+    setupUpdate(supabaseError('update failed'));
 
     await expect(
       cancelAiGenerationLog({
         id: 'generation-1',
         errorCode: 'AI_GENERATION_TIMEOUT',
       })
-    ).rejects.toBe(error);
+    ).rejects.toThrow('update failed');
   });
 });

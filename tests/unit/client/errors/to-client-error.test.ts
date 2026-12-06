@@ -66,7 +66,7 @@ describe('toClientError', () => {
     expect(result.metadata).toBeUndefined();
   });
 
-  it('preserves a null auth error code', () => {
+  it('uses the unknown code when an external service does not provide a code', () => {
     const parsedError: ParsedSupabaseError = {
       code: null,
       message: 'Authentication request failed',
@@ -78,7 +78,7 @@ describe('toClientError', () => {
 
     const result = toClientError(parsedError);
 
-    expect(result.code).toBeNull();
+    expect(result.code).toBe(ClientErrorCode.UNKNOWN);
     expect(result.message).toBe('Authentication request failed');
     expect(result.metadata).toBe(parsedError.metadata);
   });

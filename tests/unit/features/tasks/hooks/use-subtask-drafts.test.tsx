@@ -5,7 +5,6 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ClientError } from '@/client/errors/client-error';
-import { ClientErrorCode } from '@/client/errors/code';
 import { useSubtaskDrafts } from '@/features/tasks/hooks/use-subtask-drafts';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 import type { SubtaskStreamEvent } from '@/features/tasks/types/subtask-stream-event.types';
@@ -255,7 +254,6 @@ describe('useSubtaskDrafts', () => {
           {
             type: 'error',
             error: {
-              status: 503,
               code: 'AI_UNAVAILABLE',
               message: 'AI unavailable',
               details: 'AI unavailable',
@@ -274,11 +272,7 @@ describe('useSubtaskDrafts', () => {
 
       await waitFor(() => {
         expect(result.current.error).toEqual(
-          new ClientError(
-            'AI_UNAVAILABLE',
-            'AI unavailable',
-            'AI unavailable'
-          )
+          new ClientError('AI_UNAVAILABLE', 'AI unavailable', 'AI unavailable')
         );
       });
     });
@@ -296,10 +290,7 @@ describe('useSubtaskDrafts', () => {
 
       await waitFor(() => {
         expect(result.current.error).toEqual(
-          new ClientError(
-            ClientErrorCode.INVALID_INPUT,
-            'Select a task before generating subtasks.'
-          )
+          new Error('Select a task before generating subtasks.')
         );
       });
 

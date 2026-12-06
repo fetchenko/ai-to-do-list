@@ -1,8 +1,6 @@
 import { generateKeyBetween } from 'fractional-indexing';
 
 import { API_ROUTES } from '@/app/config/api-routes';
-import { ClientError } from '@/client/errors/client-error';
-import { ClientErrorCode } from '@/client/errors/code';
 import { parseApiError } from '@/client/errors/parse-api-error';
 import { toClientError } from '@/client/errors/to-client-error';
 import { mapTaskInsertToDb } from '@/features/tasks/mappers/map-task-to-db';
@@ -34,10 +32,7 @@ export async function* streamSubtasks(
   }
 
   if (!response.body) {
-    throw new ClientError(
-      ClientErrorCode.EMPTY_RESPONSE,
-      "We couldn't receive the generated subtasks."
-    );
+    throw new Error("We couldn't receive the generated subtasks.");
   }
 
   yield* readJsonStream<SubtaskStreamEvent>(response.body);
@@ -59,17 +54,11 @@ export async function generateSubtasks(
   const { data: parsed, success } = subtasksResponseSchema.safeParse(data);
 
   if (!success) {
-    throw new ClientError(
-      ClientErrorCode.INVALID_RESPONSE,
-      "We couldn't read the generated subtasks."
-    );
+    throw new Error("We couldn't read the generated subtasks.");
   }
 
   if (!parsed.subtasks?.length) {
-    throw new ClientError(
-      ClientErrorCode.EMPTY_RESPONSE,
-      'No subtasks were found for this task. Try making the task description more specific.'
-    );
+    throw new Error('No subtasks were found for this task. Try making the task description more specific.');
   }
 
   return parsed.subtasks.map((subtask) => ({
@@ -89,10 +78,7 @@ export async function saveSubtasks(
   const rows = subtasks.map(({ id, ...subtask }) => {
     const result = taskSchema.safeParse(subtask);
     if (!result.success) {
-      throw new ClientError(
-        ClientErrorCode.INVALID_INPUT,
-        "Some generated subtasks contain invalid information and couldn't be saved."
-      );
+      throw new Error("Some generated subtasks contain invalid information and couldn't be saved.");
     }
 
     const next = generateKeyBetween(prev, null);

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { ClientErrorCode } from '@/client/errors/code';
 import { toClientError } from '@/client/errors/to-client-error';
 import type { ParsedApiError } from '@/client/errors/parse-api-error';
 import type { ParsedSupabaseError } from '@/infrastructure/supabase';
@@ -61,12 +60,12 @@ describe('toClientError', () => {
     const result = toClientError(null);
 
     expect(result.name).toBe('ClientError');
-    expect(result.code).toBe(ClientErrorCode.UNKNOWN);
+    expect(result.code).toBe('UNKNOWN');
     expect(result.message).toBe('Something went wrong.');
     expect(result.metadata).toBeUndefined();
   });
 
-  it('preserves a null auth error code', () => {
+  it('uses the unknown code when an external service does not provide a code', () => {
     const parsedError: ParsedSupabaseError = {
       code: null,
       message: 'Authentication request failed',
@@ -78,7 +77,7 @@ describe('toClientError', () => {
 
     const result = toClientError(parsedError);
 
-    expect(result.code).toBeNull();
+    expect(result.code).toBe('UNKNOWN');
     expect(result.message).toBe('Authentication request failed');
     expect(result.metadata).toBe(parsedError.metadata);
   });

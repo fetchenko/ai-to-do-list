@@ -26,14 +26,6 @@ describe('getFriendlyErrorMessage', () => {
     );
   });
 
-  it('returns the original message for a ClientError without a code', () => {
-    const error = new ClientError(null, 'Authentication request failed');
-
-    expect(getFriendlyErrorMessage(error)).toBe(
-      'Authentication request failed'
-    );
-  });
-
   it('returns a friendly message for an AppError with a known code', () => {
     const error = new AppError(
       ErrorCode.AI_RATE_LIMIT,

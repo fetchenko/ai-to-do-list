@@ -1,5 +1,4 @@
 import { ClientError } from '@/client/errors/client-error';
-import { ClientErrorCode } from '@/client/errors/code';
 import type { ParsedApiError } from '@/client/errors/parse-api-error';
 import type { ParsedSupabaseError } from '@/infrastructure/supabase';
 
@@ -11,11 +10,11 @@ type ParsedClientError = ParsedApiError | ParsedSupabaseError | null;
  */
 export function toClientError(error: ParsedClientError): ClientError {
   if (!error) {
-    return new ClientError(ClientErrorCode.UNKNOWN, 'Something went wrong.');
+    return new ClientError('UNKNOWN', 'Something went wrong.');
   }
 
   return new ClientError(
-    error.code ?? ClientErrorCode.UNKNOWN,
+    error.code ?? 'UNKNOWN',
     error.message,
     error.metadata
   );

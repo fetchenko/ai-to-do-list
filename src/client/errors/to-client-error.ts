@@ -4,7 +4,7 @@ import type { ParsedSupabaseError } from '@/infrastructure/supabase';
 
 type ParsedClientError = ParsedApiError | ParsedSupabaseError | null;
 
-const UNKNOWN_ERROR_CODE = 'UNKNOWN_ERROR_CODE';
+const UNKNOWN_ERROR_CODE = 'UNKNOWN';
 
 /**
  * Maps an external API or Supabase error to a client-facing error.

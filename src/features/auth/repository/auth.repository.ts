@@ -1,3 +1,4 @@
+import { toClientError } from '@/client/errors/to-client-error';
 import { DEFAULT_REDIRECTS, ROUTES } from '@/app/config/routes.config';
 import {
   LoginInput,
@@ -5,6 +6,7 @@ import {
   SignupInput,
   UpdatePasswordInput,
 } from '@/features/auth/schema/auth';
+import { parseSupabaseError } from '@/infrastructure/supabase';
 import { createClient } from '@/infrastructure/supabase/client';
 
 export async function signInWithPassword({ email, password }: LoginInput) {
@@ -16,7 +18,7 @@ export async function signInWithPassword({ email, password }: LoginInput) {
   });
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 
   return data;
@@ -30,7 +32,7 @@ export async function resetPasswordForEmail({ email }: ResetPasswordInput) {
   });
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 
   return data;
@@ -48,7 +50,7 @@ export async function signUp({ email, password }: SignupInput) {
   });
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 
   return data;
@@ -60,7 +62,7 @@ export async function updatePassword({ password }: UpdatePasswordInput) {
   const { error, data } = await supabase.auth.updateUser({ password });
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 
   return data;
@@ -74,6 +76,6 @@ export async function logout() {
   });
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 }

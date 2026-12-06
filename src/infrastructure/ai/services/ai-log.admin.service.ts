@@ -1,5 +1,7 @@
+import { toClientError } from '@/client/errors/to-client-error';
 import { AiGenerationMetadata } from '@/infrastructure/ai/types/ai.types';
 import { mapAiGenerationMetadataToUpdate } from '@/infrastructure/ai/utils/map-ai-generation-usage';
+import { parseSupabaseError } from '@/infrastructure/supabase';
 import { supabaseAdmin } from '@/infrastructure/supabase/admin';
 
 export type CreateAiLogInput = {
@@ -39,7 +41,7 @@ export async function createAiGenerationLog(
     .single();
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 
   return data.id;
@@ -59,7 +61,7 @@ export async function completeAiGenerationLog(
     .eq('status', 'pending');
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 }
 
@@ -77,7 +79,7 @@ export async function failAiGenerationLog(
     .eq('status', 'pending');
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 }
 
@@ -95,6 +97,6 @@ export async function cancelAiGenerationLog(
     .eq('status', 'pending');
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 }

@@ -1,11 +1,13 @@
 import { SupabaseClient } from '@supabase/supabase-js';
 
+import { toClientError } from '@/client/errors/to-client-error';
 import { mapDbTask } from '@/features/tasks/mappers/map-db-task';
 import {
   mapTaskUpdateToDb,
   taskKeyMap,
 } from '@/features/tasks/mappers/map-task-to-db';
 import { TaskUpdate } from '@/features/tasks/types/tasks.types';
+import { parseSupabaseError } from '@/infrastructure/supabase';
 import { createClient } from '@/infrastructure/supabase/client';
 import { DbTaskRow } from '@/infrastructure/supabase/types/database-task.types';
 
@@ -27,7 +29,7 @@ export async function fetchTasks(supabase: SupabaseClient) {
     .is('deleted_at', null);
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 
   return data.map(mapDbTask);
@@ -48,7 +50,7 @@ export async function updateTask(id: string, newTask: TaskUpdate) {
     .eq('id', id);
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 
   return data;
@@ -70,7 +72,7 @@ export async function getLastPosition(parentTaskId?: string | null) {
   });
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 
   return data;

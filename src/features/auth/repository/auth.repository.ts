@@ -6,6 +6,7 @@ import {
   UpdatePasswordInput,
 } from '@/features/auth/schema/auth';
 import { createClient } from '@/infrastructure/supabase/client';
+import { parseSupabaseError } from '@/infrastructure/supabase/errors/parse-supabase-error';
 
 export async function signInWithPassword({ email, password }: LoginInput) {
   const supabase = createClient();
@@ -16,7 +17,7 @@ export async function signInWithPassword({ email, password }: LoginInput) {
   });
 
   if (error) {
-    throw error;
+    throw parseSupabaseError(error);
   }
 
   return data;
@@ -30,7 +31,7 @@ export async function resetPasswordForEmail({ email }: ResetPasswordInput) {
   });
 
   if (error) {
-    throw error;
+    throw parseSupabaseError(error);
   }
 
   return data;
@@ -48,7 +49,7 @@ export async function signUp({ email, password }: SignupInput) {
   });
 
   if (error) {
-    throw error;
+    throw parseSupabaseError(error);
   }
 
   return data;
@@ -60,7 +61,7 @@ export async function updatePassword({ password }: UpdatePasswordInput) {
   const { error, data } = await supabase.auth.updateUser({ password });
 
   if (error) {
-    throw error;
+    throw parseSupabaseError(error);
   }
 
   return data;
@@ -74,6 +75,6 @@ export async function logout() {
   });
 
   if (error) {
-    throw error;
+    throw parseSupabaseError(error);
   }
 }

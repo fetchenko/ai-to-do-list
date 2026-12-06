@@ -3,12 +3,12 @@ import { describe, expect, it } from 'vitest';
 import { parseSupabaseError } from '@/infrastructure/supabase';
 
 describe('parseSupabaseError', () => {
-  it('parses database errors and preserves additional properties', () => {
+  it('moves database details and hint into metadata', () => {
     const error = {
       code: '23505',
       message: 'Duplicate key',
       details: 'Key (email) already exists',
-      hint: null,
+      hint: 'Use a different email address',
       constraint: 'users_email_key',
     };
 
@@ -19,7 +19,7 @@ describe('parseSupabaseError', () => {
         type: 'database',
         name: 'PostgrestError',
         details: 'Key (email) already exists',
-        hint: null,
+        hint: 'Use a different email address',
         constraint: 'users_email_key',
       },
     });

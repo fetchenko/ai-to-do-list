@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { ClientError } from '@/client/errors/client-error';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';

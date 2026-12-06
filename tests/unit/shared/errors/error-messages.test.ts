@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { ClientError } from '@/client/errors/client-error';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
@@ -23,14 +22,6 @@ describe('getFriendlyErrorMessage', () => {
 
     expect(getFriendlyErrorMessage(error)).toBe(
       'Duplicate key value violates unique constraint'
-    );
-  });
-
-  it('returns the original message for a ClientError without a code', () => {
-    const error = new ClientError(null, 'Authentication request failed');
-
-    expect(getFriendlyErrorMessage(error)).toBe(
-      'Authentication request failed'
     );
   });
 

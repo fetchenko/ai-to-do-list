@@ -89,7 +89,7 @@ export async function saveSubtasks(
 
   const { data, error } = await supabase.from('tasks').insert(rows);
   if (error) {
-    throw toClientError(parseSupabaseError(error));
+    throw parseSupabaseError(error);
   }
 
   return data;

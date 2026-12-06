@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ClientError } from '@/client/errors/client-error';
-import { cancelAiGenerationLog,
+import {
+  cancelAiGenerationLog,
   completeAiGenerationLog,
   createAiGenerationLog,
   failAiGenerationLog,
@@ -30,12 +31,14 @@ function createSupabaseError(message: string) {
   };
 }
 
-function expectClientError(
+async function expectClientError(
   promise: Promise<unknown>,
   message: string
 ) {
-  return expect(promise).rejects.toMatchObject({
-    name: 'ClientError',
+  const error = await promise.catch((caught: unknown) => caught);
+
+  expect(error).toBeInstanceOf(ClientError);
+  expect(error).toMatchObject({
     code: 'XX000',
     message,
     metadata: expect.objectContaining({
@@ -143,9 +146,10 @@ describe('ai-log.admin.service', () => {
     const error = createSupabaseError('update failed');
     setupUpdate(error);
 
-    await expect(
-      completeAiGenerationLog({ id: 'generation-1', metadata: {} as never })
-    ).rejects.toBe(error);
+    await expectClientError(
+      completeAiGenerationLog({ id: 'generation-1', metadata: {} as never }),
+      'update failed'
+    );
   });
 
   it('persists failure code and terminal status', async () => {
@@ -169,12 +173,13 @@ describe('ai-log.admin.service', () => {
     const error = createSupabaseError('update failed');
     setupUpdate(error);
 
-    await expect(
+    await expectClientError(
       failAiGenerationLog({
         id: 'generation-1',
         errorCode: 'AI_GENERATION_FAILED',
-      })
-    ).rejects.toBe(error);
+      }),
+      'update failed'
+    );
   });
 
   it('persists cancellation code and terminal status', async () => {
@@ -198,11 +203,12 @@ describe('ai-log.admin.service', () => {
     const error = createSupabaseError('update failed');
     setupUpdate(error);
 
-    await expect(
+    await expectClientError(
       cancelAiGenerationLog({
         id: 'generation-1',
         errorCode: 'AI_GENERATION_TIMEOUT',
-      })
-    ).rejects.toBe(error);
+      }),
+      'update failed'
+    );
   });
 });

@@ -6,7 +6,6 @@ import { TaskForm } from '@/features/tasks/schema/tasks';
 import { addTask } from '@/features/tasks/services/tasks.service';
 import { Task } from '@/features/tasks/types/tasks.types';
 import { appendToCache } from '@/features/tasks/utils/tasks-cache';
-import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
 
 export function useCreateTask(parentTaskId?: string) {
   const queryClient = useQueryClient();
@@ -26,7 +25,7 @@ export function useCreateTask(parentTaskId?: string) {
       );
     },
     onError: (error) => {
-      toast.error(getFriendlyErrorMessage(error));
+      toast.error(error.message);
       // Nothing was written to the cache on failure, so there's nothing to
       // roll back — but the RPC-based position lookup means server state
       // could still have shifted under us; reconcile from source of truth.

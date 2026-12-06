@@ -1,6 +1,7 @@
 import { AiGenerationMetadata } from '@/infrastructure/ai/types/ai.types';
 import { mapAiGenerationMetadataToUpdate } from '@/infrastructure/ai/utils/map-ai-generation-usage';
 import { supabaseAdmin } from '@/infrastructure/supabase/admin';
+import { parseSupabaseError } from '@/infrastructure/supabase/errors/parse-supabase-error';
 
 export type CreateAiLogInput = {
   userId: string;
@@ -39,7 +40,7 @@ export async function createAiGenerationLog(
     .single();
 
   if (error) {
-    throw error;
+    throw parseSupabaseError(error);
   }
 
   return data.id;
@@ -59,7 +60,7 @@ export async function completeAiGenerationLog(
     .eq('status', 'pending');
 
   if (error) {
-    throw error;
+    throw parseSupabaseError(error);
   }
 }
 
@@ -77,7 +78,7 @@ export async function failAiGenerationLog(
     .eq('status', 'pending');
 
   if (error) {
-    throw error;
+    throw parseSupabaseError(error);
   }
 }
 
@@ -95,6 +96,6 @@ export async function cancelAiGenerationLog(
     .eq('status', 'pending');
 
   if (error) {
-    throw error;
+    throw parseSupabaseError(error);
   }
 }

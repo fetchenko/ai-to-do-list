@@ -1,9 +1,11 @@
 import { generateKeyBetween } from 'fractional-indexing';
 
+import { toClientError } from '@/client/errors/to-client-error';
 import { mapDbTask } from '@/features/tasks/mappers/map-db-task';
 import { mapTaskInsertToDb } from '@/features/tasks/mappers/map-task-to-db';
 import { getLastPosition } from '@/features/tasks/repository/tasks.repository';
 import { Task, TaskInsert } from '@/features/tasks/types/tasks.types';
+import { parseSupabaseError } from '@/infrastructure/supabase';
 import { createClient } from '@/infrastructure/supabase/client';
 
 export async function addTask(newTask: TaskInsert): Promise<Task> {
@@ -20,7 +22,7 @@ export async function addTask(newTask: TaskInsert): Promise<Task> {
     .single();
 
   if (error) {
-    throw error;
+    throw toClientError(parseSupabaseError(error));
   }
 
   return mapDbTask(data);

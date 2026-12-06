@@ -12,6 +12,7 @@ import {
   TaskInsert,
 } from '@/features/tasks/types/tasks.types';
 import { createClient } from '@/infrastructure/supabase/client';
+import { parseSupabaseError } from '@/infrastructure/supabase/errors/parse-supabase-error';
 import { readJsonStream } from '@/shared/streams/read-json-stream';
 
 export async function* streamSubtasks(
@@ -91,7 +92,8 @@ export async function saveSubtasks(
 
   const { data, error } = await supabase.from('tasks').insert(rows);
   if (error) {
-    throw new Error("We couldn't save the subtasks.");
+    const parsedError = parseSupabaseError(error);
+    throw new Error(parsedError?.message ?? 'Something went wrong.');
   }
 
   return data;

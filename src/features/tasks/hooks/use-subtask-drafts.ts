@@ -3,8 +3,6 @@ import { useCallback, useEffect, useRef } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
-import { ClientError } from '@/client/errors/client-error';
-import { ClientErrorCode } from '@/client/errors/code';
 import { parseApiError } from '@/client/errors/parse-api-error';
 import { toClientError } from '@/client/errors/to-client-error';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
@@ -21,10 +19,7 @@ export function useSubtaskDrafts(
   const { error, isPending, mutate, reset } = useMutation({
     mutationFn: async (signal: AbortSignal) => {
       if (!taskId) {
-        throw new ClientError(
-          ClientErrorCode.INVALID_INPUT,
-          'Select a task before generating subtasks.'
-        );
+        throw new Error('Select a task before generating subtasks.');
       }
 
       for await (const chunk of streamSubtasks(taskId, signal)) {

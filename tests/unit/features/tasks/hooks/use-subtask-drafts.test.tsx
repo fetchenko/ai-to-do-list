@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { ClientError } from '@/client/errors/client-error';
+
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';

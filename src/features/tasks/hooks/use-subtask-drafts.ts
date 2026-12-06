@@ -8,7 +8,7 @@ import { toClientError } from '@/client/errors/to-client-error';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 import { AiGeneratedTask } from '@/features/tasks/types/tasks.types';
 import { isAbortError } from '@/server/errors/utils/is-abort-error';
-import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
+import { getErrorMessage } from '@/shared/errors/error-messages';
 
 export function useSubtaskDrafts(
   taskId: string,
@@ -39,7 +39,7 @@ export function useSubtaskDrafts(
     onError: (error: Error) => {
       if (isAbortError(error)) return;
 
-      const message = getFriendlyErrorMessage(error);
+      const message = getErrorMessage(error);
       toast.info(message);
     },
   });

@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
+import { getErrorMessage } from '@/client/errors/get-error-messages';
 import { taskKeys } from '@/features/tasks/constants/query-keys';
 import { saveSubtasks } from '@/features/tasks/services/subtasks.service';
 import { TaskInsert } from '@/features/tasks/types/tasks.types';
-import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
 
 export function useAddSubtasks(parentTaskId: string) {
   const queryClient = useQueryClient();
@@ -16,7 +16,7 @@ export function useAddSubtasks(parentTaskId: string) {
       queryClient.invalidateQueries({ queryKey: taskKeys.all });
     },
     onError: (error) => {
-      toast.info(getFriendlyErrorMessage(error));
+      toast.info(getErrorMessage(error));
     },
   });
 

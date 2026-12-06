@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Sparkles } from 'lucide-react';
 import { useFieldArray, useForm } from 'react-hook-form';
 
+import { getErrorMessage } from '@/client/errors/get-error-messages';
 import { isRetryableError } from '@/client/errors/retryable-errors';
 import { Button } from '@/components/ui/button';
 import { AiGenerationError } from '@/features/tasks/components/ai-generation-error';
@@ -19,7 +20,6 @@ import {
 } from '@/features/tasks/schema/tasks';
 import { AiGeneratedTask, Task } from '@/features/tasks/types/tasks.types';
 import { normalizeAiTask } from '@/features/tasks/utils/normalize-ai-tasks';
-import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
 
 export function DraftSubtasks({ task }: { task: Task }) {
   const { saveSubtasks, isSaving } = useAddSubtasks(task.id);
@@ -103,7 +103,7 @@ export function DraftSubtasks({ task }: { task: Task }) {
 
       {error && (
         <AiGenerationError
-          message={getFriendlyErrorMessage(error)}
+          message={getErrorMessage(error)}
           onRetry={retry}
           onDismiss={handleDiscard}
           retryable={isRetryableError(error)}

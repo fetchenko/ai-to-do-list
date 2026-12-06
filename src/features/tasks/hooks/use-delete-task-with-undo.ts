@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
+import { getErrorMessage } from '@/client/errors/get-error-messages';
 import { taskKeys } from '@/features/tasks/constants/query-keys';
 import {
   restoreTask,
@@ -11,7 +12,6 @@ import {
   removeFromCache,
   restoreToCache,
 } from '@/features/tasks/utils/tasks-cache';
-import { getErrorMessage } from '@/shared/errors/error-messages';
 
 const TOAST_DURATION_MS = 8000;
 

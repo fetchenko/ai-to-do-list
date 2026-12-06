@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
+import { getErrorMessage } from '@/client/errors/get-error-messages';
 import { taskKeys } from '@/features/tasks/constants/query-keys';
 import { updateTask } from '@/features/tasks/repository/tasks.repository';
 import { Task, TaskUpdate } from '@/features/tasks/types/tasks.types';
 import { updateTaskInCache } from '@/features/tasks/utils/tasks-cache';
-import { getErrorMessage } from '@/shared/errors/error-messages';
 
 export function useUpdateTask() {
   const queryClient = useQueryClient();

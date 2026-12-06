@@ -7,6 +7,7 @@ import {
 } from '@/features/tasks/mappers/map-task-to-db';
 import { TaskUpdate } from '@/features/tasks/types/tasks.types';
 import { createClient } from '@/infrastructure/supabase/client';
+import { parseSupabaseError } from '@/infrastructure/supabase/errors/parse-supabase-error';
 import { DbTaskRow } from '@/infrastructure/supabase/types/database-task.types';
 
 // Derived from taskKeyMap (not hardcoded) so this can't silently drift out
@@ -14,6 +15,12 @@ import { DbTaskRow } from '@/infrastructure/supabase/types/database-task.types';
 // column added to the tasks table doesn't get pulled into every fetch by
 // default — it only ships once someone deliberately maps it here too.
 const TASK_COLUMNS = Object.keys(taskKeyMap).join(',');
+
+function toSupabaseError(error: unknown): Error {
+  const parsedError = parseSupabaseError(error);
+
+  return new Error(parsedError?.message ?? 'Something went wrong.');
+}
 
 /**
  * Accepts either a server or admin Supabase client, allowing the caller
@@ -27,7 +34,7 @@ export async function fetchTasks(supabase: SupabaseClient) {
     .is('deleted_at', null);
 
   if (error) {
-    throw error;
+    throw toSupabaseError(error);
   }
 
   return data.map(mapDbTask);
@@ -48,7 +55,7 @@ export async function updateTask(id: string, newTask: TaskUpdate) {
     .eq('id', id);
 
   if (error) {
-    throw error;
+    throw toSupabaseError(error);
   }
 
   return data;
@@ -70,7 +77,7 @@ export async function getLastPosition(parentTaskId?: string | null) {
   });
 
   if (error) {
-    throw error;
+    throw toSupabaseError(error);
   }
 
   return data;

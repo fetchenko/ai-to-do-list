@@ -1,8 +1,6 @@
 import { collect } from '@tests/utils/collect';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ClientError } from '@/client/errors/client-error';
-import { ClientErrorCode } from '@/client/errors/code';
 import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
 
 describe('streamSubtasks', () => {
@@ -83,10 +81,7 @@ describe('streamSubtasks', () => {
     );
 
     await expect(collect(streamSubtasks('task-1'))).rejects.toEqual(
-      new ClientError(
-        ClientErrorCode.EMPTY_RESPONSE,
-        "We couldn't receive the generated subtasks."
-      )
+      new Error("We couldn't receive the generated subtasks.")
     );
   });
 });

@@ -16,12 +16,6 @@ import { DbTaskRow } from '@/infrastructure/supabase/types/database-task.types';
 // default — it only ships once someone deliberately maps it here too.
 const TASK_COLUMNS = Object.keys(taskKeyMap).join(',');
 
-function toSupabaseError(error: unknown): Error {
-  const parsedError = parseSupabaseError(error);
-
-  return new Error(parsedError?.message ?? 'Something went wrong.');
-}
-
 /**
  * Accepts either a server or admin Supabase client, allowing the caller
  * to determine the authentication/authorization context.
@@ -34,7 +28,7 @@ export async function fetchTasks(supabase: SupabaseClient) {
     .is('deleted_at', null);
 
   if (error) {
-    throw toSupabaseError(error);
+    throw parseSupabaseError(error);
   }
 
   return data.map(mapDbTask);
@@ -55,7 +49,7 @@ export async function updateTask(id: string, newTask: TaskUpdate) {
     .eq('id', id);
 
   if (error) {
-    throw toSupabaseError(error);
+    throw parseSupabaseError(error);
   }
 
   return data;
@@ -77,7 +71,7 @@ export async function getLastPosition(parentTaskId?: string | null) {
   });
 
   if (error) {
-    throw toSupabaseError(error);
+    throw parseSupabaseError(error);
   }
 
   return data;

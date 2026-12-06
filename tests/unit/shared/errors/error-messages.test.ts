@@ -1,16 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { ClientError } from '@/client/errors/client-error';
+import { getErrorMessage } from '@/client/errors/get-error-messages';
 import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
-import { getErrorMessage } from '@/shared/errors/error-messages';
 
 describe('getErrorMessage', () => {
   it('returns the original message for a ClientError with a database code', () => {
-    const error = new ClientError(
-      '23505',
-      'Rate limited by Supabase'
-    );
+    const error = new ClientError('23505', 'Rate limited by Supabase');
 
     expect(getErrorMessage(error)).toBe('Rate limited by Supabase');
   });

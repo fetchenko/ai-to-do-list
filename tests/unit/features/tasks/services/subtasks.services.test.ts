@@ -1,10 +1,27 @@
 import { collect } from '@tests/utils/collect';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { streamSubtasks } from '@/features/tasks/services/subtasks.service';
+import { getLastPosition } from '@/features/tasks/repository/tasks.repository';
+import {
+  saveSubtasks,
+  streamSubtasks,
+} from '@/features/tasks/services/subtasks.service';
+import { createClient } from '@/infrastructure/supabase/client';
+
+vi.mock('@/features/tasks/repository/tasks.repository', () => ({
+  getLastPosition: vi.fn(),
+}));
+
+vi.mock('@/infrastructure/supabase/client', () => ({
+  createClient: vi.fn(),
+}));
+
+const mockedGetLastPosition = vi.mocked(getLastPosition);
+const mockedCreateClient = vi.mocked(createClient);
 
 describe('streamSubtasks', () => {
   beforeEach(() => {
+    vi.clearAllMocks();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
@@ -80,6 +97,28 @@ describe('streamSubtasks', () => {
 
     await expect(collect(streamSubtasks('task-1'))).rejects.toEqual(
       new Error("We couldn't receive the generated subtasks.")
+    );
+  });
+});
+
+describe('saveSubtasks', () => {
+  it('parses Supabase errors before throwing a native Error', async () => {
+    mockedGetLastPosition.mockResolvedValue(null);
+    const insert = vi.fn().mockResolvedValue({
+      data: null,
+      error: {
+        code: '23505',
+        message: 'Duplicate key',
+        details: null,
+        hint: null,
+      },
+    });
+    mockedCreateClient.mockReturnValue({
+      from: vi.fn().mockReturnValue({ insert }),
+    } as never);
+
+    await expect(saveSubtasks('parent-1', [])).rejects.toEqual(
+      new Error('Duplicate key')
     );
   });
 });

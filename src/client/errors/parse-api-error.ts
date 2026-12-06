@@ -1,15 +1,24 @@
-import { AppError } from '@/server/errors/app-error';
 import { ErrorCode } from '@/server/errors/code';
 import { apiErrorSchema } from '@/shared/errors/api-error.schema';
 
-export function parseApiError(error: unknown): AppError {
+export type ParsedApiError = {
+  code: ErrorCode;
+  message: string;
+  metadata: unknown;
+};
+
+export function parseApiError(error: unknown): ParsedApiError | null {
   const result = apiErrorSchema.safeParse(error);
 
   if (!result.success) {
-    return new AppError(ErrorCode.UNKNOWN, 'Something went wrong.');
+    return null;
   }
 
-  const { code, message, details } = result.data;
+  const { details, code, message } = result.data;
 
-  return new AppError(code, message, details);
+  return {
+    code,
+    message,
+    metadata: details,
+  };
 }

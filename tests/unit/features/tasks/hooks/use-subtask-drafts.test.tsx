@@ -249,7 +249,7 @@ describe('useSubtaskDrafts', () => {
       expect(result.current.isGenerating).toBe(false);
     });
 
-    it('converts an error event to AppError', async () => {
+    it('maps an error event to ClientError', async () => {
       mockedStreamSubtasks.mockReturnValue(
         createStream([
           {
@@ -274,7 +274,11 @@ describe('useSubtaskDrafts', () => {
 
       await waitFor(() => {
         expect(result.current.error).toEqual(
-          new AiUnavailableError('AI unavailable')
+          new ClientError(
+            'AI_UNAVAILABLE',
+            'AI unavailable',
+            'AI unavailable'
+          )
         );
       });
     });

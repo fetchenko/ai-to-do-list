@@ -70,7 +70,9 @@ describe('streamSubtasks', () => {
     );
 
     await expect(collect(streamSubtasks('task-1'))).rejects.toEqual(
-      new ClientError('AI_UNAVAILABLE', 'AI unavailable')
+      new ClientError('AI_UNAVAILABLE', 'AI unavailable', {
+        provider: 'deepseek',
+      })
     );
   });
 

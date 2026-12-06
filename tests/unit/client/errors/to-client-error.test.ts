@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { toClientError } from '@/client/errors/to-client-error';
 import type { ParsedApiError } from '@/client/errors/parse-api-error';
-import type { ParsedSupabaseError } from '@/infrastructure/supabase';
+import { parseSupabaseError } from '@/infrastructure/supabase/errors/parse-supabase-error';
 import { ErrorCode } from '@/server/errors/code';
 
 describe('toClientError', () => {
@@ -36,24 +36,20 @@ describe('toClientError', () => {
     expect(result.metadata).toBeUndefined();
   });
 
-  it('preserves database error code, message, and metadata', () => {
-    const parsedError: ParsedSupabaseError = {
+  it('preserves a parsed Supabase error code, message, and metadata', () => {
+    const parsedError = parseSupabaseError({
       code: '23505',
       message: 'Duplicate key',
-      metadata: {
-        type: 'database',
-        name: 'PostgrestError',
-        details: 'Key (email) already exists',
-        hint: null,
-      },
-    };
+      details: 'Key (email) already exists',
+      hint: null,
+    });
 
     const result = toClientError(parsedError);
 
     expect(result.name).toBe('ClientError');
     expect(result.code).toBe('23505');
     expect(result.message).toBe('Duplicate key');
-    expect(result.metadata).toBe(parsedError.metadata);
+    expect(result.metadata).toEqual(parsedError.metadata);
   });
 
   it('returns a client-specific unknown error when parsing fails', () => {
@@ -66,19 +62,16 @@ describe('toClientError', () => {
   });
 
   it('uses the unknown code when an external service does not provide a code', () => {
-    const parsedError: ParsedSupabaseError = {
-      code: null,
+    const parsedError = parseSupabaseError({
+      __isAuthError: true,
+      name: 'AuthUnknownError',
       message: 'Authentication request failed',
-      metadata: {
-        type: 'auth',
-        name: 'AuthUnknownError',
-      },
-    };
+    });
 
     const result = toClientError(parsedError);
 
     expect(result.code).toBe('UNKNOWN');
     expect(result.message).toBe('Authentication request failed');
-    expect(result.metadata).toBe(parsedError.metadata);
+    expect(result.metadata).toEqual(parsedError.metadata);
   });
 });

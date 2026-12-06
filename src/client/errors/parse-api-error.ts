@@ -1,7 +1,10 @@
-import { apiErrorSchema, type ApiError } from '@/shared/errors/api-error.schema';
+import { ErrorCode } from '@/server/errors/code';
+import { apiErrorSchema } from '@/shared/errors/api-error.schema';
 
-export type ParsedApiError = Omit<ApiError, 'details'> & {
-  metadata?: ApiError['details'];
+export type ParsedApiError = {
+  code: ErrorCode;
+  message: string;
+  metadata: unknown;
 };
 
 export function parseApiError(error: unknown): ParsedApiError | null {
@@ -11,10 +14,11 @@ export function parseApiError(error: unknown): ParsedApiError | null {
     return null;
   }
 
-  const { details, ...apiError } = result.data;
+  const { details, code, message } = result.data;
 
   return {
-    ...apiError,
+    code,
+    message,
     metadata: details,
   };
 }

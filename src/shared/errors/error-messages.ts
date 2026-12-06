@@ -35,7 +35,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   [ErrorCode.UNKNOWN]: 'Something went wrong. Please try again.',
 };
 
-export function getFriendlyErrorMessage(error: unknown): string {
+export function getErrorMessage(error: unknown): string {
   if (error instanceof ClientError) {
     return error.message;
   }

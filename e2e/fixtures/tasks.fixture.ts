@@ -2,6 +2,7 @@ import { TasksPage } from '@e2e/pages/tasks.page';
 import { test as base } from '@playwright/test';
 import { randomUUID } from 'crypto';
 
+import { parseSupabaseError } from '@/infrastructure/supabase/errors/parse-supabase-error';
 import { supabaseAdmin } from '@/infrastructure/supabase/admin';
 
 export const UNDO_WINDOW_ASSERTION_TIMEOUT_MS = 12_000;
@@ -71,7 +72,7 @@ export async function getTaskRow(taskId: string) {
     .eq('id', taskId)
     .maybeSingle();
 
-  if (error) throw error;
+  if (error) throw parseSupabaseError(error);
   return data;
 }
 
@@ -81,6 +82,6 @@ export async function getSubtaskRows(parentTaskId: string) {
     .select('*')
     .eq('parent_task_id', parentTaskId);
 
-  if (error) throw error;
+  if (error) throw parseSupabaseError(error);
   return data ?? [];
 }

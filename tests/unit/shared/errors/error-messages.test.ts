@@ -23,40 +23,33 @@ describe('getErrorMessage', () => {
     );
   });
 
-  it('returns a friendly message for an AppError with a known code', () => {
+  it('returns the original message for an AppError with a known code', () => {
     const error = new AppError(
       ErrorCode.AI_RATE_LIMIT,
       'Internal rate-limit message'
     );
 
-    expect(getErrorMessage(error)).toBe(
-      'Lots of generations happening right now — try again in a moment.'
-    );
+    expect(getErrorMessage(error)).toBe('Internal rate-limit message');
   });
 
-  it('returns the generic message for an AppError with an unknown code', () => {
+  it('returns the original message for an AppError with an unknown code', () => {
     const error = new AppError(
       'UNRECOGNIZED_CODE' as ErrorCode,
       'Internal error'
     );
 
-    expect(getErrorMessage(error)).toBe(
-      'Something went wrong. Please try again.'
-    );
+    expect(getErrorMessage(error)).toBe('Internal error');
   });
 
-  it('returns the network message for a TypeError', () => {
-    expect(getErrorMessage(new TypeError('fetch failed'))).toBe(
-      'Network error — check your connection and try again.'
-    );
+  it('returns the original message for a TypeError', () => {
+    expect(getErrorMessage(new TypeError('fetch failed'))).toBe('fetch failed');
   });
 
-  it.each([new Error('Unexpected error'), null, undefined])(
-    'returns the generic message for an unknown error',
-    (error) => {
-      expect(getErrorMessage(error)).toBe(
-        'Something went wrong. Please try again.'
-      );
-    }
-  );
+  it.each([
+    [new Error('Unexpected error'), 'Unexpected error'],
+    [null, 'Something went wrong.'],
+    [undefined, 'Something went wrong.'],
+  ])('returns the expected message for an unknown error', (error, message) => {
+    expect(getErrorMessage(error)).toBe(message);
+  });
 });

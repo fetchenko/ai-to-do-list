@@ -21,8 +21,7 @@ export async function addTask(newTask: TaskInsert): Promise<Task> {
     .single();
 
   if (error) {
-    const parsedError = parseSupabaseError(error);
-    throw new Error(parsedError?.message ?? 'Something went wrong.');
+    throw parseSupabaseError(error);
   }
 
   return mapDbTask(data);

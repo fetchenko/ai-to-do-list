@@ -18,7 +18,6 @@ import {
 } from '@/features/tasks/schema/tasks';
 import { AiGeneratedTask, Task } from '@/features/tasks/types/tasks.types';
 import { normalizeAiTask } from '@/features/tasks/utils/normalize-ai-tasks';
-import { getFriendlyErrorMessage } from '@/shared/errors/error-messages';
 
 export function DraftSubtasks({ task }: { task: Task }) {
   const { saveSubtasks, isSaving } = useAddSubtasks(task.id);
@@ -102,7 +101,7 @@ export function DraftSubtasks({ task }: { task: Task }) {
 
       {error && (
         <AiGenerationError
-          message={getFriendlyErrorMessage(error)}
+          message={error.message}
           onDismiss={handleDiscard}
         />
       )}

@@ -80,8 +80,8 @@ npm run test:e2e:ui   # Interactive Playwright mode
 
 # Supabase database tests (requires Docker)
 npm run db:start      # Start the local Supabase stack
-npm run test:db       # Run pgTAP tests
 npm run db:reset      # Re-apply migrations and seed the local database
+npm run test:db       # Run pgTAP tests
 npm run db:stop       # Stop the local Supabase stack
 ```
 

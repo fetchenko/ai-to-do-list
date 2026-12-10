@@ -69,12 +69,20 @@ Open `http://localhost:3000`.
 
 ## Testing
 
+Database tests use the local Supabase stack and pgTAP. Docker must be running. Start the stack before running the database tests; the same commands are used in GitHub Actions.
+
 ```bash
 npm run test          # Vitest in watch mode
 npm run test:run      # Vitest once
 npm run test:ui       # Vitest UI
 npm run test:e2e      # Playwright tests
 npm run test:e2e:ui   # Interactive Playwright mode
+
+# Supabase database tests (requires Docker)
+npm run db:start      # Start the local Supabase stack
+npm run test:db       # Run pgTAP tests
+npm run db:reset      # Re-apply migrations and seed the local database
+npm run db:stop       # Stop the local Supabase stack
 ```
 
 ## Roadmap

@@ -56,6 +56,32 @@ jobs:
       - name: Run unit tests
         run: npm run test:run
 
+  database-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Start local Supabase
+        run: npm run db:start
+
+      - name: Reset database and run pgTAP tests
+        run: |
+          npm run db:reset
+          npm run test:db
+
+      - name: Stop local Supabase
+        if: always()
+        run: npm run db:stop -- --no-backup
+
   e2e:
     if: >
       github.event_name == 'push' ||

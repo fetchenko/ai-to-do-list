@@ -7,7 +7,15 @@ select
   has_pk ('public', 'tasks', 'tasks has a primary key');
 
 select
-  has_fk ('public', 'tasks', 'tasks has foreign keys');
+  fk_ok (
+    'public',
+    'tasks',
+    'user_id',
+    'auth',
+    'users',
+    'id',
+    'tasks.user_id references auth.users.id'
+  );
 
 select
   col_not_null ('public', 'tasks', 'id', 'id is required');

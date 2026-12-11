@@ -14,8 +14,12 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  lint:
+  quality:
     runs-on: ubuntu-latest
 
     steps:
@@ -27,34 +31,29 @@ jobs:
           cache: npm
 
       - run: npm ci
-
       - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
 
   unit-tests:
     runs-on: ubuntu-latest
-    environment: Tests
-
     env:
-      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-      AI_PROVIDER: ${{ vars.AI_PROVIDER }}
-      DEEPSEEK_KEY: ${{ secrets.DEEPSEEK_KEY }}
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
+      SUPABASE_SERVICE_ROLE_KEY: ci-placeholder
+      AI_PROVIDER: deepseek
+      DEEPSEEK_KEY: ci-placeholder
 
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run unit tests
-        run: npm run test:run
+      - run: npm ci
+      - run: npm run test:run
 
   database-tests:
     runs-on: ubuntu-latest
@@ -69,18 +68,29 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - name: Run database tests
+        run: npm run test:db
 
-      - name: Start local Supabase
-        run: npm run db:start
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
+      SUPABASE_SERVICE_ROLE_KEY: ci-placeholder
+      AI_PROVIDER: deepseek
+      DEEPSEEK_KEY: ci-placeholder
 
-      - name: Reset database and run pgTAP tests
-        run: |
-          npm run db:reset
-          npm run test:db
+    steps:
+      - uses: actions/checkout@v4
 
-      - name: Stop local Supabase
-        if: always()
-        run: npm run db:stop -- --no-backup
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - name: Build Next.js application
+        run: npm run build
 
   e2e:
     if: >

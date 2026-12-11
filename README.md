@@ -22,7 +22,7 @@ AI-powered task manager that turns goals into structured, actionable subtasks us
 - **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS, shadcn/ui
 - **Backend:** Supabase, TanStack Query
 - **AI:** DeepSeek API, Ollama
-- **Testing:** Vitest, Testing Library, Playwright
+- **Testing:** Vitest, Testing Library, Playwright, pgTAP
 - **Tooling:** ESLint, Prettier, GitHub Actions
 
 ## Getting Started
@@ -69,13 +69,34 @@ Open `http://localhost:3000`.
 
 ## Testing
 
+Database tests use the local Supabase stack and pgTAP. Docker must be running.
+
 ```bash
 npm run test          # Vitest in watch mode
 npm run test:run      # Vitest once
 npm run test:ui       # Vitest UI
 npm run test:e2e      # Playwright tests
 npm run test:e2e:ui   # Interactive Playwright mode
+
+# Supabase database tests (starts/resets the local stack and cleans it up)
+npm run test:db
+
+# Run pgTAP tests against an already-running local Supabase stack
+npm run test:db:only
+
+# Manage the local Supabase stack manually
+npm run db:start
+npm run db:reset
+npm run db:stop
+
+# Static checks used by CI
+npm run lint
+npm run typecheck
+npm run format:check
+npm run build
 ```
+
+The database test script leaves an already-running Supabase stack running. If it starts the stack itself, it stops it when the tests finish.
 
 ## Roadmap
 

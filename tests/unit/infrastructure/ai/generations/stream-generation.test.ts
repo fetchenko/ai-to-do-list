@@ -1,4 +1,4 @@
-import { collect } from '@tests/utils/collect';
+import { collectReadableStream } from '@tests/utils/collect';
 import { describe, expect, it, vi } from 'vitest';
 
 import { AiRequestLock } from '@/infrastructure/ai/generations/ai-generation-lock';
@@ -32,7 +32,7 @@ function createProvider(events: AiStreamEvent[]): AIProvider {
 }
 
 async function collectStream(resource: StreamGeneration) {
-  const chunks = await collect(resource.stream());
+  const chunks = await collectReadableStream(resource.stream());
   return chunks.flatMap((chunk) =>
     new TextDecoder()
       .decode(chunk)

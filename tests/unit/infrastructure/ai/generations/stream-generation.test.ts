@@ -5,9 +5,10 @@ import { AiRequestLock } from '@/infrastructure/ai/generations/ai-generation-loc
 import { AiGenerationLog } from '@/infrastructure/ai/generations/ai-generation-log';
 import { StreamGeneration } from '@/infrastructure/ai/generations/stream-generation';
 import type { AIProvider } from '@/infrastructure/ai/providers/ai-provider';
-import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
 import { subtaskResponseSchema } from '@/infrastructure/ai/schema/subtasks.schema';
+import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
 import type { AiStreamEvent } from '@/infrastructure/ai/types/ai-stream.types';
+import { readJsonStream } from '@/shared/streams/read-json-stream';
 import type { StreamEvent } from '@/shared/types/stream-event.types';
 
 function createGenerationLog() {
@@ -32,15 +33,7 @@ function createProvider(events: AiStreamEvent[]): AIProvider {
 }
 
 async function collectStream(resource: StreamGeneration) {
-  const chunks = await collect(resource.stream());
-  return chunks.flatMap((chunk) =>
-    new TextDecoder()
-      .decode(chunk)
-      .trim()
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => JSON.parse(line) as StreamEvent)
-  );
+  return collect(readJsonStream<StreamEvent>(resource.stream()));
 }
 
 describe('StreamGeneration', () => {
@@ -338,7 +331,7 @@ describe('StreamGeneration', () => {
       generate: vi.fn(),
       stream: async function* (_prompt, _tool, signal) {
         providerSignal = signal;
-        await new Promise<void>((resolve, reject) => {
+        await new Promise<void>((_resolve, reject) => {
           signal.addEventListener('abort', () => reject(signal.reason), {
             once: true,
           });

@@ -5,8 +5,8 @@ import { AiRequestLock } from '@/infrastructure/ai/generations/ai-generation-loc
 import { AiGenerationLog } from '@/infrastructure/ai/generations/ai-generation-log';
 import { StreamGeneration } from '@/infrastructure/ai/generations/stream-generation';
 import type { AIProvider } from '@/infrastructure/ai/providers/ai-provider';
-import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
 import { subtaskResponseSchema } from '@/infrastructure/ai/schema/subtasks.schema';
+import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
 import type { AiStreamEvent } from '@/infrastructure/ai/types/ai-stream.types';
 import type { StreamEvent } from '@/shared/types/stream-event.types';
 
@@ -338,7 +338,7 @@ describe('StreamGeneration', () => {
       generate: vi.fn(),
       stream: async function* (_prompt, _tool, signal) {
         providerSignal = signal;
-        await new Promise<void>((resolve, reject) => {
+        await new Promise<void>((_resolve, reject) => {
           signal.addEventListener('abort', () => reject(signal.reason), {
             once: true,
           });

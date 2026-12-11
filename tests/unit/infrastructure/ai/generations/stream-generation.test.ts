@@ -1,4 +1,4 @@
-import { collectReadableStream } from '@tests/utils/collect';
+import { collect } from '@tests/utils/collect';
 import { describe, expect, it, vi } from 'vitest';
 
 import { AiRequestLock } from '@/infrastructure/ai/generations/ai-generation-lock';
@@ -8,6 +8,7 @@ import type { AIProvider } from '@/infrastructure/ai/providers/ai-provider';
 import { subtaskResponseSchema } from '@/infrastructure/ai/schema/subtasks.schema';
 import { createSubtaskTool } from '@/infrastructure/ai/tools/create-subtask-tool';
 import type { AiStreamEvent } from '@/infrastructure/ai/types/ai-stream.types';
+import { readJsonStream } from '@/shared/streams/read-json-stream';
 import type { StreamEvent } from '@/shared/types/stream-event.types';
 
 function createGenerationLog() {
@@ -32,15 +33,7 @@ function createProvider(events: AiStreamEvent[]): AIProvider {
 }
 
 async function collectStream(resource: StreamGeneration) {
-  const chunks = await collectReadableStream(resource.stream());
-  return chunks.flatMap((chunk) =>
-    new TextDecoder()
-      .decode(chunk)
-      .trim()
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => JSON.parse(line) as StreamEvent)
-  );
+  return collect(readJsonStream<StreamEvent>(resource.stream()));
 }
 
 describe('StreamGeneration', () => {

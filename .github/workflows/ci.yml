@@ -83,7 +83,17 @@ jobs:
         run: npm ci
 
       - name: Run database tests
-        run: npm run test:db
+        run: |
+          mkdir -p test-results
+          npm run test:db 2>&1 | tee test-results/database-tests.log
+
+      - name: Upload database test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: database-test-output
+          path: test-results/database-tests.log
+          if-no-files-found: warn
 
   e2e:
     if: >

@@ -69,13 +69,29 @@ Open `http://localhost:3000`.
 
 ## Testing
 
+Database tests use the local Supabase stack and pgTAP. Docker must be running.
+
 ```bash
 npm run test          # Vitest in watch mode
 npm run test:run      # Vitest once
 npm run test:ui       # Vitest UI
 npm run test:e2e      # Playwright tests
 npm run test:e2e:ui   # Interactive Playwright mode
+
+# Supabase database tests (starts/resets the local stack and cleans it up)
+npm run test:db
+
+# Run pgTAP tests against an already-running local Supabase stack
+npm run test:db:only
+
+# Manage the local Supabase stack manually
+npm run db:start
+npm run db:reset
+npm run db:stop
+
 ```
+
+The database test script leaves an already-running Supabase stack running. If it starts the stack itself, it stops it when the tests finish.
 
 ## Roadmap
 

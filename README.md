@@ -89,11 +89,6 @@ npm run db:start
 npm run db:reset
 npm run db:stop
 
-# Static checks used by CI
-npm run lint
-npm run typecheck
-npm run format:check
-npm run build
 ```
 
 The database test script leaves an already-running Supabase stack running. If it starts the stack itself, it stops it when the tests finish.

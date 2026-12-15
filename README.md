@@ -88,10 +88,11 @@ npm run test:db:only
 npm run db:start
 npm run db:reset
 npm run db:stop
-
 ```
 
 The database test script leaves an already-running Supabase stack running. If it starts the stack itself, it stops it when the tests finish.
+
+`SUPABASE_DB_PASSWORD` is the password for your hosted Supabase database; it is used by CLI commands that connect to the hosted database. It is not required to start the local Supabase stack or run `npm run test:db`. To configure it for hosted database operations, copy `supabase/.env.example` to `supabase/.env` and set the password. Keep `supabase/.env` private and never commit it.
 
 ## Roadmap
 

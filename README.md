@@ -22,7 +22,7 @@ AI-powered task manager that turns goals into structured, actionable subtasks us
 - **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS, shadcn/ui
 - **Backend:** Supabase, TanStack Query
 - **AI:** DeepSeek API, Ollama
-- **Testing:** Vitest, Testing Library, Playwright, pgTAP
+- **Testing:** Vitest, Testing Library, Playwright
 - **Tooling:** ESLint, Prettier, GitHub Actions
 
 ## Getting Started

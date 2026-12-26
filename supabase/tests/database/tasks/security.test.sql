@@ -1,8 +1,8 @@
 begin;
 
-select plan(3);
+select plan(4);
 
--- Fixtures are created as the database owner, before exercising authenticated RLS.
+-- Create fixtures as the database owner before exercising authenticated RLS.
 insert into auth.users (id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 values
   ('10000000-0000-4000-8000-000000000001', 'authenticated', 'authenticated', 'db-test-user-a@example.test', '', now(), now(), now()),
@@ -33,15 +33,20 @@ select is(
   'DB-005: insert trigger overrides supplied user_id with authenticated user'
 );
 
--- UPDATE is filtered by RLS WITH CHECK; the attempted ownership change affects no row.
-update public.tasks
-set user_id = '10000000-0000-4000-8000-000000000002'
-where id = '20000000-0000-4000-8000-000000000002';
+-- WITH CHECK rejects an UPDATE that would move the row to another owner.
+select throws_ok(
+  $$update public.tasks
+    set user_id = '10000000-0000-4000-8000-000000000002'
+    where id = '20000000-0000-4000-8000-000000000002'$$,
+  '42501',
+  null,
+  'DB-008: changing task ownership is rejected'
+);
 
 select is(
   (select user_id from public.tasks where id = '20000000-0000-4000-8000-000000000002'),
   '10000000-0000-4000-8000-000000000001'::uuid,
-  'DB-008: user cannot change task ownership'
+  'DB-008: task ownership remains unchanged after rejected update'
 );
 
 select * from finish();

@@ -30,7 +30,6 @@ select is(
 select throws_ok(
   $$insert into public.ai_generations (task_id, user_id) values ('40000000-0000-4000-8000-000000000001', '30000000-0000-4000-8000-000000000001')$$,
   '42501',
-  null,
   'DB-010: authenticated user cannot insert AI generations'
 );
 
@@ -38,7 +37,6 @@ select throws_ok(
   $$update public.ai_generations set status = 'tampered'
     where id = '50000000-0000-4000-8000-000000000001'$$,
   '42501',
-  null,
   'DB-010: authenticated user cannot update AI generations'
 );
 
@@ -46,7 +44,6 @@ select throws_ok(
   $$delete from public.ai_generations
     where id = '50000000-0000-4000-8000-000000000001'$$,
   '42501',
-  null,
   'DB-010: authenticated user cannot delete AI generations'
 );
 

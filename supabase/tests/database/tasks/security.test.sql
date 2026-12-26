@@ -39,7 +39,6 @@ select throws_ok(
     set user_id = '10000000-0000-4000-8000-000000000002'
     where id = '20000000-0000-4000-8000-000000000002'$$,
   '42501',
-  null,
   'DB-008: changing task ownership is rejected'
 );
 

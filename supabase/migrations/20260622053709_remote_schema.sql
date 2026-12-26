@@ -119,19 +119,18 @@ GRANT ALL ON public.ai_generations TO service_role;
 
 -- Writes go through the service-role admin client only (createAiLog /
 -- updateAiLog), so there's deliberately no INSERT/UPDATE policy here.
-CREATE POLICY "Enable read access for authenticated users" ON public.ai_generations
-  FOR SELECT USING ((auth.uid() = user_id));
+-- There is also deliberately no SELECT policy: clients cannot read AI logs.
 
 -- ---------------------------------------------------------------------------
 -- tasks
 -- ---------------------------------------------------------------------------
 CREATE TABLE public.tasks (
-  title text,
+  title text NOT NULL,
   description text,
   status text DEFAULT 'active'::text NOT NULL,
   priority smallint DEFAULT '3'::smallint,
   due_date timestamp with time zone,
-  "position" text DEFAULT ''''''::text NOT NULL, -- NB: this is the 2-char string '' (two literal quote chars), not an empty string -- see caller's note
+  "position" text DEFAULT ''::text NOT NULL,
   created_at timestamp with time zone DEFAULT now(),
   updated_at timestamp with time zone DEFAULT now(), -- set once at insert; nothing currently refreshes it on update
   completed_at timestamp with time zone,
